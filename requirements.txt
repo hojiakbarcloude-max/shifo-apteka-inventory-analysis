@@ -1,0 +1,4 @@
+pandas>=2.0
+numpy>=1.24
+pyodbc>=5.0      # SQL Server view'larini o'qish (ODBC Driver 17/18 for SQL Server kerak)
+matplotlib>=3.7  # hisobot grafiklari (python/make_report_assets.py)

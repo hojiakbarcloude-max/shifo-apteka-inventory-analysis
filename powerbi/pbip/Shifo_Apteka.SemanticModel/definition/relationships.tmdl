@@ -1,0 +1,31 @@
+relationship f34273ec-a689-55cf-b666-464c057525b5
+	fromColumn: sotuvlar.sinf
+	toColumn: dim_sinf.sinf
+
+relationship 4d545d81-51c1-5d3f-9faa-02fc96c40016
+	fromColumn: abc_sinf.sinf
+	toColumn: dim_sinf.sinf
+
+relationship bac76106-1227-57a6-8f41-b2b2b3aa59cc
+	fromColumn: abc_sku.sinf
+	toColumn: dim_sinf.sinf
+
+relationship 63bb64b2-9377-59f8-b335-8eba615d07c2
+	fromColumn: yoqotishlar_oylik.sinf
+	toColumn: dim_sinf.sinf
+
+relationship e42abd3d-c802-5c66-9506-dea11e5bba17
+	fromColumn: sotuvlar.oy
+	toColumn: dim_oy.oy
+
+relationship 08e8878f-18d0-54a3-a964-de264d5bb49f
+	fromColumn: yoqotishlar_oylik.oy
+	toColumn: dim_oy.oy
+
+relationship d303f122-8995-5c26-912f-fa53b2bfbe63
+	fromColumn: sotuvlar.dorixona_id
+	toColumn: dim_dorixona.dorixona_id
+
+relationship 9055cbb4-3b5d-5c80-b943-b62e9d82298a
+	fromColumn: kpi_dorixona.dorixona_id
+	toColumn: dim_dorixona.dorixona_id

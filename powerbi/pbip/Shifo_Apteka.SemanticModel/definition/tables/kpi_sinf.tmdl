@@ -1,0 +1,129 @@
+table kpi_sinf
+	lineageTag: e99127ac-4fcf-5e65-ae20-0646f52b00ed
+
+	column kesim
+		dataType: string
+		lineageTag: 6c68eb18-d1fb-5214-b02e-d1342ed47777
+		summarizeBy: none
+		sourceColumn: kesim
+
+		annotation SummarizationSetBy = Automatic
+
+	column guruh
+		dataType: string
+		lineageTag: e3c4e480-2772-50fd-afb1-204d70261b85
+		summarizeBy: none
+		sourceColumn: guruh
+
+		annotation SummarizationSetBy = Automatic
+
+	column yillik_daromad
+		dataType: double
+		formatString: #,0
+		lineageTag: 97d7f4e1-495c-51b6-9a39-d74e663ac034
+		summarizeBy: sum
+		sourceColumn: yillik_daromad
+
+		annotation SummarizationSetBy = Automatic
+
+	column ortacha_zaxira
+		dataType: double
+		formatString: #,0
+		lineageTag: 9b06c215-dd42-5a36-950d-efd0fe03b83d
+		summarizeBy: sum
+		sourceColumn: ortacha_zaxira
+
+		annotation SummarizationSetBy = Automatic
+
+	column stockout_darajasi_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: d170c9b5-62d9-588d-bfa1-09f2e60e731d
+		summarizeBy: none
+		sourceColumn: stockout_darajasi_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column xizmat_darajasi_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: 83df1e8e-7d9c-5d1a-96e4-f3d5d539361d
+		summarizeBy: none
+		sourceColumn: xizmat_darajasi_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column yaroqsizlik_darajasi_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: d295de14-d846-5856-9dbc-39879b5c6655
+		summarizeBy: none
+		sourceColumn: yaroqsizlik_darajasi_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column yaroqsizlik_yoqotishi_oylik
+		dataType: double
+		formatString: #,0
+		lineageTag: 468f6c2d-16b2-5902-8722-3c0710f35123
+		summarizeBy: sum
+		sourceColumn: yaroqsizlik_yoqotishi_oylik
+
+		annotation SummarizationSetBy = Automatic
+
+	column zaxira_aylanmasi
+		dataType: double
+		formatString: 0.0
+		lineageTag: bfac51bc-f6a9-58a0-b5f0-47bbf13b440a
+		summarizeBy: none
+		sourceColumn: zaxira_aylanmasi
+
+		annotation SummarizationSetBy = Automatic
+
+	column days_of_cover
+		dataType: double
+		formatString: 0.0
+		lineageTag: b53fea2d-d014-5aff-a08f-eff5e3ba38b3
+		summarizeBy: none
+		sourceColumn: days_of_cover
+
+		annotation SummarizationSetBy = Automatic
+
+	column tarmoq_oylik_daromad
+		dataType: double
+		formatString: #,0
+		lineageTag: 69af9582-b0b3-5657-9563-5764fb5706b7
+		summarizeBy: sum
+		sourceColumn: tarmoq_oylik_daromad
+
+		annotation SummarizationSetBy = Automatic
+
+	column tarmoq_ortacha_zaxira
+		dataType: double
+		formatString: #,0
+		lineageTag: 58a09de6-d0ac-53b4-9484-bd774a49da3a
+		summarizeBy: sum
+		sourceColumn: tarmoq_ortacha_zaxira
+
+		annotation SummarizationSetBy = Automatic
+
+	column tarmoq_yaroqsizlik_oylik
+		dataType: double
+		formatString: #,0
+		lineageTag: ec98ed21-d526-58f4-8ea1-dbd935ed4732
+		summarizeBy: sum
+		sourceColumn: tarmoq_yaroqsizlik_oylik
+
+		annotation SummarizationSetBy = Automatic
+
+	partition kpi_sinf = m
+		mode: import
+		source =
+				let
+				    Source = fnCsv("kpi_natijalar.csv"),
+				    Rows = Table.SelectRows(Source, each [kesim] <> "dorixona"),
+				    Typed = Table.TransformColumnTypes(Rows, {{"yillik_daromad", type number}, {"ortacha_zaxira", type number}, {"stockout_darajasi_pct", type number}, {"xizmat_darajasi_pct", type number}, {"yaroqsizlik_darajasi_pct", type number}, {"yaroqsizlik_yoqotishi_oylik", type number}, {"zaxira_aylanmasi", type number}, {"days_of_cover", type number}, {"tarmoq_oylik_daromad", type number}, {"tarmoq_ortacha_zaxira", type number}, {"tarmoq_yaroqsizlik_oylik", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,96 @@
+table kpi_dorixona
+	lineageTag: 9e92fcf2-da9e-5ba0-9372-bec8a67fad67
+
+	column dorixona_id
+		dataType: string
+		lineageTag: e2f32f16-28c9-529e-9223-7fdfcf7b0fbb
+		summarizeBy: none
+		sourceColumn: dorixona_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column yillik_daromad
+		dataType: double
+		formatString: #,0
+		lineageTag: 9814317e-ad4d-5cdc-bead-b15448fd1065
+		summarizeBy: sum
+		sourceColumn: yillik_daromad
+
+		annotation SummarizationSetBy = Automatic
+
+	column ortacha_zaxira
+		dataType: double
+		formatString: #,0
+		lineageTag: d0251d1f-23a9-5415-adb5-aa95592af342
+		summarizeBy: sum
+		sourceColumn: ortacha_zaxira
+
+		annotation SummarizationSetBy = Automatic
+
+	column stockout_darajasi_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: 33c5797a-dd81-5307-8fdd-1f994bf6729a
+		summarizeBy: none
+		sourceColumn: stockout_darajasi_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column xizmat_darajasi_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: 86612d6e-a78d-53c4-94cd-3700925eae30
+		summarizeBy: none
+		sourceColumn: xizmat_darajasi_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column yaroqsizlik_darajasi_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: aaf23e25-06a1-5e62-90a2-16fa8aa8ae4c
+		summarizeBy: none
+		sourceColumn: yaroqsizlik_darajasi_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column yaroqsizlik_yoqotishi_oylik
+		dataType: double
+		formatString: #,0
+		lineageTag: e24edd6b-0d33-51eb-b485-877a82cae412
+		summarizeBy: sum
+		sourceColumn: yaroqsizlik_yoqotishi_oylik
+
+		annotation SummarizationSetBy = Automatic
+
+	column zaxira_aylanmasi
+		dataType: double
+		formatString: 0.0
+		lineageTag: bb854d7d-222d-5031-89c2-8819d854c8c5
+		summarizeBy: none
+		sourceColumn: zaxira_aylanmasi
+
+		annotation SummarizationSetBy = Automatic
+
+	column days_of_cover
+		dataType: double
+		formatString: 0.0
+		lineageTag: 3edf43fa-012b-52ee-a6ed-2b3664d44130
+		summarizeBy: none
+		sourceColumn: days_of_cover
+
+		annotation SummarizationSetBy = Automatic
+
+	partition kpi_dorixona = m
+		mode: import
+		source =
+				let
+				    Source = fnCsv("kpi_natijalar.csv"),
+				    Rows = Table.SelectRows(Source, each [kesim] = "dorixona"),
+				    Removed = Table.RemoveColumns(Rows, {"kesim", "tarmoq_oylik_daromad", "tarmoq_ortacha_zaxira", "tarmoq_yaroqsizlik_oylik"}),
+				    Typed = Table.TransformColumnTypes(Removed, {{"yillik_daromad", type number}, {"ortacha_zaxira", type number}, {"stockout_darajasi_pct", type number}, {"xizmat_darajasi_pct", type number}, {"yaroqsizlik_darajasi_pct", type number}, {"yaroqsizlik_yoqotishi_oylik", type number}, {"zaxira_aylanmasi", type number}, {"days_of_cover", type number}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"guruh", "dorixona_id"}})
+				in
+				    Renamed
+
+	annotation PBI_ResultType = Table

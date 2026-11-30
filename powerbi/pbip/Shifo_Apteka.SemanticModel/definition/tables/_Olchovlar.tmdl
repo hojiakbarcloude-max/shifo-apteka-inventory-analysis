@@ -1,0 +1,116 @@
+table _Olchovlar
+	lineageTag: c73e71f9-e44b-5ec5-88da-4db7e17c4d80
+
+	measure 'Stock-out darajasi (%)' = DIVIDE ( SUM ( sotuvlar[stockout_kunlari] ), COUNTROWS ( sotuvlar ) * 30 )
+		formatString: 0.0%
+		displayFolder: Majburiy
+		lineageTag: 45c32239-fb59-5b47-a208-e9152c7170e2
+
+	measure 'Yaroqsizlik yo''qotishi (so''m)' = DIVIDE ( SUM ( yoqotishlar_oylik[tarmoq_yaroqsizlik_yoqotishi] ), DISTINCTCOUNT ( yoqotishlar_oylik[oy] ) )
+		formatString: #,0
+		displayFolder: Majburiy
+		lineageTag: 1aaf2bae-95ad-5636-a919-643478c18d0f
+
+	measure 'Yo''qotilgan yalpi foyda (so''m)' = DIVIDE ( SUM ( yoqotishlar_oylik[tarmoq_yoqotilgan_yalpi_foyda] ), DISTINCTCOUNT ( yoqotishlar_oylik[oy] ) )
+		formatString: #,0
+		displayFolder: Majburiy
+		lineageTag: 67c52881-eb3f-57ed-976b-1781b50da662
+
+	measure 'Days of cover' = ```
+			VAR Oylar = DISTINCTCOUNT ( sotuvlar[oy] )
+			VAR OrtachaZaxira = DIVIDE ( SUM ( sotuvlar[zaxira_qiymati] ), Oylar )
+			VAR OylikDaromad = DIVIDE ( SUM ( sotuvlar[daromad] ), Oylar )
+			RETURN
+			    DIVIDE ( OrtachaZaxira, OylikDaromad / 30 )
+			```
+		formatString: 0.0
+		displayFolder: Majburiy
+		lineageTag: e8015469-a400-50f4-8e17-fd91eb26d65c
+
+	measure Masshtab = 120 / 15
+		formatString: 0
+		displayFolder: Yordamchi
+		lineageTag: 2200054f-8b36-52c4-a7a0-f9da7ea9d685
+
+	measure 'Oylik daromad (tarmoq)' = DIVIDE ( SUM ( sotuvlar[daromad] ), DISTINCTCOUNT ( sotuvlar[oy] ) ) * [Masshtab]
+		formatString: #,0
+		displayFolder: Yordamchi
+		lineageTag: 6f536768-ef16-50c5-82f0-eb8d726098be
+
+	measure 'Zaxira (tarmoq)' = DIVIDE ( SUM ( sotuvlar[zaxira_qiymati] ), DISTINCTCOUNT ( sotuvlar[oy] ) ) * [Masshtab]
+		formatString: #,0
+		displayFolder: Yordamchi
+		lineageTag: 17bd3bc7-6d94-5ef7-b912-e6b2149a609f
+
+	measure 'Xizmat darajasi (%)' = 1 - [Stock-out darajasi (%)]
+		formatString: 0.0%
+		displayFolder: Yordamchi
+		lineageTag: e9a6d71f-e86b-54ee-892c-9a7ab30df791
+
+	measure 'Jami yo''qotish (so''m)' = [Yaroqsizlik yo'qotishi (so'm)] + [Yo'qotilgan yalpi foyda (so'm)]
+		formatString: #,0
+		displayFolder: Yordamchi
+		lineageTag: bc8062a4-07a5-5d58-a646-33ef9057d542
+
+	measure 'Ko''rinmas yo''qotish ulushi' = DIVIDE ( [Yo'qotilgan yalpi foyda (so'm)], [Jami yo'qotish (so'm)] )
+		formatString: 0%
+		displayFolder: Yordamchi
+		lineageTag: dc15a4c2-f3b3-561f-b079-1104ce9a2100
+
+	measure 'Daromad (namuna)' = SUM ( sotuvlar[daromad] )
+		formatString: #,0
+		displayFolder: Yordamchi
+		lineageTag: 6356055f-382b-5e09-8946-bc730bef78d2
+
+	measure 'Dorixona reytingi' = RANKX ( ALL ( dim_dorixona ), [Daromad (namuna)], , DESC, DENSE )
+		formatString: 0
+		displayFolder: Yordamchi
+		lineageTag: 06a23c35-627d-590a-ae5a-728c9da24108
+
+	measure 'Daromad ulushi' = DIVIDE ( SUM ( abc_sinf[daromad_ulushi_pct] ), 100 )
+		formatString: 0.0%
+		displayFolder: ABC
+		lineageTag: 1931da0a-29e4-5151-9448-364ceec68991
+
+	measure 'Zaxira ulushi' = DIVIDE ( SUM ( abc_sinf[zaxira_ulushi_pct] ), 100 )
+		formatString: 0.0%
+		displayFolder: ABC
+		lineageTag: 27895a4b-b101-5211-b694-e56500cefd0b
+
+	measure 'Reja: oylik sof natija' = CALCULATE ( SUM ( rejalar[oylik_sof_natija] ), rejalar[sinf] = "Jami" )
+		formatString: #,0
+		displayFolder: Rejalar
+		lineageTag: 13853c5d-ac2b-526c-ad40-3fd7c1773d85
+
+	measure 'Reja: bo''shaydigan naqd pul' = CALCULATE ( SUM ( rejalar[bosh_naqd_pul] ), rejalar[sinf] = "Jami" )
+		formatString: #,0
+		displayFolder: Rejalar
+		lineageTag: c2773d3a-5cc6-5b35-bb3a-bb8c57e5360f
+
+	measure 'Reja: oylik jami yo''qotish' = CALCULATE ( SUM ( rejalar[oylik_jami_yoqotish] ), rejalar[sinf] = "Jami" )
+		formatString: #,0
+		displayFolder: Rejalar
+		lineageTag: 741be742-ff36-5bca-80db-567c971bf4c8
+
+	measure 'Oylik natija rangi' = IF ( [Reja: oylik sof natija] >= 0, "#0CA30C", "#D03B3B" )
+		displayFolder: Rejalar
+		lineageTag: 1f1d54fe-3330-520f-aa3a-fbb3c0f90fe0
+
+	column Qiymat
+		dataType: string
+		isHidden
+		lineageTag: 15e6008b-225a-5387-ab99-2490c964f178
+		summarizeBy: none
+		sourceColumn: Qiymat
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Olchovlar = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Qiymat = text], {})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

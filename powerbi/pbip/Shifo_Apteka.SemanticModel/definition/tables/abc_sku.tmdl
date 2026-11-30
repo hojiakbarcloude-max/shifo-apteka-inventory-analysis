@@ -1,0 +1,133 @@
+table abc_sku
+	lineageTag: 1135af95-9ea8-5477-bb34-dde4b06df8f4
+
+	column reyting
+		dataType: int64
+		lineageTag: b73b1459-6e86-5502-9264-7b59744972e2
+		summarizeBy: none
+		sourceColumn: reyting
+
+		annotation SummarizationSetBy = Automatic
+
+	column sku_id
+		dataType: string
+		lineageTag: 5c80bce6-cd95-5dcc-9979-565f72d0d644
+		summarizeBy: none
+		sourceColumn: sku_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column berilgan_sinf
+		dataType: string
+		lineageTag: b2ed4666-c33a-594f-92f7-6ea3939c0c2a
+		summarizeBy: none
+		sourceColumn: berilgan_sinf
+
+		annotation SummarizationSetBy = Automatic
+
+	column yillik_daromad
+		dataType: int64
+		formatString: #,0
+		lineageTag: 1a2cb227-d170-5b7e-a0e2-e7f6cbf2fcb4
+		summarizeBy: sum
+		sourceColumn: yillik_daromad
+
+		annotation SummarizationSetBy = Automatic
+
+	column ortacha_zaxira
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5487c846-e12e-5104-9694-6d9c70d17823
+		summarizeBy: sum
+		sourceColumn: ortacha_zaxira
+
+		annotation SummarizationSetBy = Automatic
+
+	column stockout_kunlari
+		dataType: int64
+		lineageTag: 6540a760-f33a-512f-b0dc-cd8f8ec4ea38
+		summarizeBy: none
+		sourceColumn: stockout_kunlari
+
+		annotation SummarizationSetBy = Automatic
+
+	column jami_kunlar
+		dataType: int64
+		lineageTag: 667bf091-9127-5634-b1ee-78e63e51bb7d
+		summarizeBy: none
+		sourceColumn: jami_kunlar
+
+		annotation SummarizationSetBy = Automatic
+
+	column yillik_yaroqsizlik
+		dataType: int64
+		formatString: #,0
+		lineageTag: 41219b77-40dc-51af-aad1-ece0cbf46743
+		summarizeBy: sum
+		sourceColumn: yillik_yaroqsizlik
+
+		annotation SummarizationSetBy = Automatic
+
+	column daromad_ulushi_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: 973f6b64-9450-5522-9e05-d8c907758ebd
+		summarizeBy: none
+		sourceColumn: daromad_ulushi_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column zaxira_ulushi_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: fb3fffc8-fd3c-51f2-8e33-fbabec49e1a2
+		summarizeBy: none
+		sourceColumn: zaxira_ulushi_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column kumulyativ_daromad
+		dataType: int64
+		formatString: #,0
+		lineageTag: 86c8b9f8-62f5-5776-accb-7505133a8463
+		summarizeBy: sum
+		sourceColumn: kumulyativ_daromad
+
+		annotation SummarizationSetBy = Automatic
+
+	column kumulyativ_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: 43a45c57-522d-51b2-aae1-c6f045daab00
+		summarizeBy: none
+		sourceColumn: kumulyativ_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column sinf
+		dataType: string
+		lineageTag: 378ff625-3f05-5696-ac76-e34343c15089
+		summarizeBy: none
+		sourceColumn: sinf
+
+		annotation SummarizationSetBy = Automatic
+
+	column mos
+		dataType: boolean
+		lineageTag: 3f214247-3a6d-52a7-8736-251bd89d4d11
+		summarizeBy: none
+		sourceColumn: mos
+
+		annotation SummarizationSetBy = Automatic
+
+	partition abc_sku = m
+		mode: import
+		source =
+				let
+				    Source = fnCsv("abc_natijalar.csv"),
+				    Typed = Table.TransformColumnTypes(Source, {{"reyting", Int64.Type}, {"yillik_daromad", Int64.Type}, {"ortacha_zaxira", Int64.Type}, {"stockout_kunlari", Int64.Type}, {"jami_kunlar", Int64.Type}, {"yillik_yaroqsizlik", Int64.Type}, {"daromad_ulushi_pct", type number}, {"zaxira_ulushi_pct", type number}, {"kumulyativ_daromad", Int64.Type}, {"kumulyativ_pct", type number}, {"mos", type logical}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"abc_sinf", "sinf"}})
+				in
+				    Renamed
+
+	annotation PBI_ResultType = Table

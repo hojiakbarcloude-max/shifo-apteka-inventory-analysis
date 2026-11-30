@@ -1,0 +1,41 @@
+table dim_sinf
+	lineageTag: 5f469151-6a5b-5ee4-8523-6cc460fa8ffa
+
+	column sinf
+		dataType: string
+		lineageTag: 52767131-0719-5b42-adbe-8fda08941d06
+		summarizeBy: none
+		sourceColumn: sinf
+		sortByColumn: tartib
+
+		annotation SummarizationSetBy = Automatic
+
+	column sinf_nomi
+		dataType: string
+		lineageTag: ee4606e5-dad5-50a3-9f0b-49a9ad4c600a
+		summarizeBy: none
+		sourceColumn: sinf_nomi
+		sortByColumn: tartib
+
+		annotation SummarizationSetBy = Automatic
+
+	column tartib
+		dataType: int64
+		lineageTag: 8d12a25f-791d-5760-8fa3-08a93742b50e
+		summarizeBy: none
+		sourceColumn: tartib
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_sinf = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [sinf = text, sinf_nomi = text, tartib = Int64.Type], {
+				        {"A", "A — asosiy daromad", 1},
+				        {"B", "B — o'rta", 2},
+				        {"C", "C — kam aylanadigan", 3}})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

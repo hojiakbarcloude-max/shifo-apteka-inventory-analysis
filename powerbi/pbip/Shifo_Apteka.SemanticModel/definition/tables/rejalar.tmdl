@@ -1,0 +1,126 @@
+table rejalar
+	lineageTag: d7b33053-a677-50ea-8e2e-5470bfa53649
+
+	column reja
+		dataType: string
+		lineageTag: cf1b9d16-49cd-5493-9df2-2170888fb0a0
+		summarizeBy: none
+		sourceColumn: reja
+
+		annotation SummarizationSetBy = Automatic
+
+	column sinf
+		dataType: string
+		lineageTag: 99fa89a3-4204-522e-84ba-bb3cfd8a9bc3
+		summarizeBy: none
+		sourceColumn: sinf
+
+		annotation SummarizationSetBy = Automatic
+
+	column zaxira_ozgarishi_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: b28efc99-2efa-56b0-b2dc-863c0e4fe506
+		summarizeBy: none
+		sourceColumn: zaxira_ozgarishi_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column zaxira_qiymati
+		dataType: double
+		formatString: #,0
+		lineageTag: 6bdccd57-4bb2-576b-a52b-390fcad3c6a7
+		summarizeBy: sum
+		sourceColumn: zaxira_qiymati
+
+		annotation SummarizationSetBy = Automatic
+
+	column bosh_naqd_pul
+		dataType: double
+		formatString: #,0
+		lineageTag: fc20d9f2-3de1-56d1-a6b9-2fc14663e1d6
+		summarizeBy: sum
+		sourceColumn: bosh_naqd_pul
+
+		annotation SummarizationSetBy = Automatic
+
+	column stockout_darajasi_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: b3edebf6-2336-5105-8107-6f2aceb9006f
+		summarizeBy: none
+		sourceColumn: stockout_darajasi_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column oylik_yaroqsizlik_yoqotishi
+		dataType: double
+		formatString: #,0
+		lineageTag: 97d9bc2a-f881-5742-8c36-331c055a37ad
+		summarizeBy: sum
+		sourceColumn: oylik_yaroqsizlik_yoqotishi
+
+		annotation SummarizationSetBy = Automatic
+
+	column oylik_stockout_yoqotishi
+		dataType: double
+		formatString: #,0
+		lineageTag: 7381363a-a357-5d88-8ac6-2efbcc994171
+		summarizeBy: sum
+		sourceColumn: oylik_stockout_yoqotishi
+
+		annotation SummarizationSetBy = Automatic
+
+	column chegaralangan_oylar
+		dataType: int64
+		lineageTag: b14df14b-f71e-5ddd-b32a-7ed7f7fb5b63
+		summarizeBy: none
+		sourceColumn: chegaralangan_oylar
+
+		annotation SummarizationSetBy = Automatic
+
+	column oylik_jami_yoqotish
+		dataType: double
+		formatString: #,0
+		lineageTag: e7db6998-24cc-5bdb-beeb-874fed3b250a
+		summarizeBy: sum
+		sourceColumn: oylik_jami_yoqotish
+
+		annotation SummarizationSetBy = Automatic
+
+	column oylik_sof_natija
+		dataType: double
+		formatString: #,0
+		lineageTag: 6c60f482-b588-5494-b6e8-8546e114a2d3
+		summarizeBy: sum
+		sourceColumn: oylik_sof_natija
+
+		annotation SummarizationSetBy = Automatic
+
+	column naqd_pul_qoplash_oylari
+		dataType: double
+		formatString: 0.0
+		lineageTag: d1ec14ea-caf0-5726-b335-981d5386869f
+		summarizeBy: none
+		sourceColumn: naqd_pul_qoplash_oylari
+
+		annotation SummarizationSetBy = Automatic
+
+	column masshtab
+		dataType: string
+		lineageTag: 32558614-8cb3-5417-aa62-18436aa8d7e3
+		summarizeBy: none
+		sourceColumn: masshtab
+
+		annotation SummarizationSetBy = Automatic
+
+	partition rejalar = m
+		mode: import
+		source =
+				let
+				    Source = fnCsv("rejalar_taqqoslash.csv"),
+				    Typed = Table.TransformColumnTypes(Source, {{"zaxira_ozgarishi_pct", type number}, {"zaxira_qiymati", type number}, {"bosh_naqd_pul", type number}, {"stockout_darajasi_pct", type number}, {"oylik_yaroqsizlik_yoqotishi", type number}, {"oylik_stockout_yoqotishi", type number}, {"chegaralangan_oylar", Int64.Type}, {"oylik_jami_yoqotish", type number}, {"oylik_sof_natija", type number}, {"naqd_pul_qoplash_oylari", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

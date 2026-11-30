@@ -1,0 +1,17 @@
+expression ProjectPath = "C:\Users\Asus\Desktop\CLOUDE_PRO\PROJECT_6\Shifo_Apteka" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: c498d15b-d472-5795-8284-94b33308b218
+
+	annotation PBI_ResultType = Text
+
+expression fnCsv =
+		(fileName as text) as table =>
+		let
+		    Source = Csv.Document(
+		        File.Contents(ProjectPath & "\data\results\" & fileName),
+		        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true])
+		in
+		    Headers
+	lineageTag: f8ac7bcf-34ab-5ff7-bc52-f0cfb3387d82
+
+	annotation PBI_ResultType = Function

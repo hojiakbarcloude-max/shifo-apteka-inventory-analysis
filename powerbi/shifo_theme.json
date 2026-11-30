@@ -1,0 +1,16 @@
+{
+  "name": "Shifo Apteka",
+  "dataColors": ["#2A78D6", "#1BAF7A", "#EB6834", "#6250D6", "#0CA30C", "#D03B3B", "#6B7780", "#A9B4BC"],
+  "background": "#FFFFFF",
+  "foreground": "#1F2A30",
+  "tableAccent": "#12343B",
+  "good": "#0CA30C",
+  "neutral": "#EB6834",
+  "bad": "#D03B3B",
+  "textClasses": {
+    "title": { "fontFace": "Segoe UI Semibold", "fontSize": 13, "color": "#1F2A30" },
+    "header": { "fontFace": "Segoe UI Semibold", "fontSize": 11, "color": "#1F2A30" },
+    "label": { "fontFace": "Segoe UI", "fontSize": 10, "color": "#52514E" },
+    "callout": { "fontFace": "Segoe UI Semibold", "fontSize": 26, "color": "#12343B" }
+  }
+}

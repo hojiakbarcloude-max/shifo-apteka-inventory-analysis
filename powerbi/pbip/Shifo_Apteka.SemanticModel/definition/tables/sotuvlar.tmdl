@@ -1,0 +1,84 @@
+table sotuvlar
+	lineageTag: 32c23565-b3ee-59c1-af0c-9f622c240112
+
+	column dorixona_id
+		dataType: string
+		lineageTag: e03701b2-ca34-5854-81b4-cf9cbcf18544
+		summarizeBy: none
+		sourceColumn: dorixona_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sku_id
+		dataType: string
+		lineageTag: 1f0bbc93-61f2-54ce-ad8c-be50ae77fb9c
+		summarizeBy: none
+		sourceColumn: sku_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sinf
+		dataType: string
+		lineageTag: ffef4240-9701-52da-8099-cfbb20306dcc
+		summarizeBy: none
+		sourceColumn: sinf
+
+		annotation SummarizationSetBy = Automatic
+
+	column oy
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 35bd828f-669f-5cb3-8e13-5ee6fa848baa
+		summarizeBy: none
+		sourceColumn: oy
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column daromad
+		dataType: int64
+		formatString: #,0
+		lineageTag: e78a48b4-be8a-5e5f-8163-9d9eb0864777
+		summarizeBy: sum
+		sourceColumn: daromad
+
+		annotation SummarizationSetBy = Automatic
+
+	column zaxira_qiymati
+		dataType: int64
+		formatString: #,0
+		lineageTag: e53f1d66-afe5-51bb-9e58-1d6d6365bf22
+		summarizeBy: sum
+		sourceColumn: zaxira_qiymati
+
+		annotation SummarizationSetBy = Automatic
+
+	column stockout_kunlari
+		dataType: int64
+		lineageTag: 15823156-846f-50ee-8a02-f6bd485661df
+		summarizeBy: none
+		sourceColumn: stockout_kunlari
+
+		annotation SummarizationSetBy = Automatic
+
+	column yaroqsizlik_summasi
+		dataType: int64
+		formatString: #,0
+		lineageTag: df9b4356-e377-5f13-a6c5-0822c70b26c9
+		summarizeBy: sum
+		sourceColumn: yaroqsizlik_summasi
+
+		annotation SummarizationSetBy = Automatic
+
+	partition sotuvlar = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "ShifoApteka"),
+				    sotuvlar = Source{[Schema = "dbo", Item = "sotuvlar"]}[Data],
+				    Typed = Table.TransformColumnTypes(sotuvlar, {{"oy", type date}, {"daromad", Int64.Type}, {"zaxira_qiymati", Int64.Type}, {"stockout_kunlari", Int64.Type}, {"yaroqsizlik_summasi", Int64.Type}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

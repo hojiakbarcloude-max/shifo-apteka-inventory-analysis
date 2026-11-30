@@ -1,0 +1,9 @@
+# Texnik topshiriq: "Faqat talabalar uchun — tarqatilmaydi". Ochiq repozitoriyga qo'yilmaydi.
+docs/technical_assignment.docx
+
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+~$*

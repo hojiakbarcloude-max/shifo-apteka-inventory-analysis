@@ -1,0 +1,45 @@
+table dim_oy
+	lineageTag: 173fcb94-1189-528c-9ec4-3357b054649b
+
+	column oy
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 4bab53dc-0fdb-5ed7-9839-b0ad4a5d948f
+		summarizeBy: none
+		sourceColumn: oy
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column oy_nomi
+		dataType: string
+		lineageTag: f4b6035e-7bd8-5e68-bf0e-c62df8945104
+		summarizeBy: none
+		sourceColumn: oy_nomi
+		sortByColumn: oy_raqam
+
+		annotation SummarizationSetBy = Automatic
+
+	column oy_raqam
+		dataType: int64
+		lineageTag: 375f3351-6ecf-515c-82a2-2b6127faccc8
+		summarizeBy: none
+		sourceColumn: oy_raqam
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_oy = m
+		mode: import
+		source =
+				let
+				    Oylar = {"Yan", "Fev", "Mar", "Apr", "May", "Iyun", "Iyul", "Avg", "Sen", "Okt", "Noy", "Dek"},
+				    Source = List.Generate(() => #date(2025, 1, 1), each _ <= #date(2025, 12, 1), each Date.AddMonths(_, 1)),
+				    Tbl = Table.FromList(Source, Splitter.SplitByNothing(), {"oy"}),
+				    Typed = Table.TransformColumnTypes(Tbl, {{"oy", type date}}),
+				    Name = Table.AddColumn(Typed, "oy_nomi", each Oylar{Date.Month([oy]) - 1}, type text),
+				    Num = Table.AddColumn(Name, "oy_raqam", each Date.Month([oy]), Int64.Type)
+				in
+				    Num
+
+	annotation PBI_ResultType = Table

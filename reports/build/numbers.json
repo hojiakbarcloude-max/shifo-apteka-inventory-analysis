@@ -1,0 +1,217 @@
+{
+  "umumiy": {
+    "oylik_daromad": 42000.0,
+    "zaxira": 18600.0,
+    "stockout_pct": 8.3,
+    "days_of_cover": 13.3,
+    "aylanma": 27.1,
+    "dorixona_doc_min": 13.1,
+    "dorixona_doc_max": 13.6,
+    "dorixona_max_min": 3.02
+  },
+  "sinf": {
+    "A": {
+      "sku": 12,
+      "daromad_ulushi": 77.5,
+      "zaxira_ulushi": 33.3,
+      "nisbat": 0.43,
+      "stockout_pct": 18.2,
+      "yaroqsizlik_pct": 0.41,
+      "days_of_cover": 5.7,
+      "aylanma": 63.0,
+      "oylik_daromad": 32555.6,
+      "zaxira": 6200.0
+    },
+    "B": {
+      "sku": 18,
+      "daromad_ulushi": 17.2,
+      "zaxira_ulushi": 29.0,
+      "nisbat": 1.69,
+      "stockout_pct": 8.9,
+      "yaroqsizlik_pct": 1.62,
+      "days_of_cover": 22.4,
+      "aylanma": 16.0,
+      "oylik_daromad": 7219.4,
+      "zaxira": 5400.0
+    },
+    "C": {
+      "sku": 30,
+      "daromad_ulushi": 5.3,
+      "zaxira_ulushi": 37.6,
+      "nisbat": 7.1,
+      "stockout_pct": 3.9,
+      "yaroqsizlik_pct": 6.27,
+      "days_of_cover": 94.4,
+      "aylanma": 3.8,
+      "oylik_daromad": 2224.9,
+      "zaxira": 7000.0
+    }
+  },
+  "yoqotish": {
+    "A": {
+      "yaroqsizlik": 25.1,
+      "stockout": 717.1,
+      "jami": 742.3,
+      "yillik_yaroqsizlik": 301.6,
+      "yillik_stockout": 8605.7
+    },
+    "B": {
+      "yaroqsizlik": 87.4,
+      "stockout": 78.2,
+      "jami": 165.6,
+      "yillik_yaroqsizlik": 1048.9,
+      "yillik_stockout": 938.0
+    },
+    "C": {
+      "yaroqsizlik": 439.1,
+      "stockout": 10.6,
+      "jami": 449.7,
+      "yillik_yaroqsizlik": 5269.1,
+      "yillik_stockout": 127.5
+    },
+    "Jami": {
+      "yaroqsizlik": 551.6,
+      "stockout": 805.9,
+      "jami": 1357.6,
+      "yillik_yaroqsizlik": 6619.6,
+      "yillik_stockout": 9671.3
+    }
+  },
+  "reja": {
+    "Hozirgi holat": {
+      "A": {
+        "zaxira_ozgarishi_pct": 0.0,
+        "zaxira": 6200.0,
+        "naqd_pul": 0.0,
+        "stockout_pct": 18.2,
+        "yaroqsizlik": 25.1,
+        "stockout": 717.1,
+        "jami_yoqotish": 742.3,
+        "sof_natija": 0.0
+      },
+      "B": {
+        "zaxira_ozgarishi_pct": 0.0,
+        "zaxira": 5400.0,
+        "naqd_pul": 0.0,
+        "stockout_pct": 8.9,
+        "yaroqsizlik": 87.4,
+        "stockout": 78.2,
+        "jami_yoqotish": 165.6,
+        "sof_natija": 0.0
+      },
+      "C": {
+        "zaxira_ozgarishi_pct": 0.0,
+        "zaxira": 7000.0,
+        "naqd_pul": 0.0,
+        "stockout_pct": 3.9,
+        "yaroqsizlik": 439.1,
+        "stockout": 10.6,
+        "jami_yoqotish": 449.7,
+        "sof_natija": 0.0
+      },
+      "Jami": {
+        "zaxira_ozgarishi_pct": 0.0,
+        "zaxira": 18600.0,
+        "naqd_pul": 0.0,
+        "stockout_pct": 15.9,
+        "yaroqsizlik": 551.6,
+        "stockout": 805.9,
+        "jami_yoqotish": 1357.6,
+        "sof_natija": 0.0
+      }
+    },
+    "Moliya rejasi": {
+      "A": {
+        "zaxira_ozgarishi_pct": -20.0,
+        "zaxira": 4960.0,
+        "naqd_pul": 1240.0,
+        "stockout_pct": 26.2,
+        "yaroqsizlik": 20.1,
+        "stockout": 1032.3,
+        "jami_yoqotish": 1052.4,
+        "sof_natija": -310.1
+      },
+      "B": {
+        "zaxira_ozgarishi_pct": -20.0,
+        "zaxira": 4320.0,
+        "naqd_pul": 1080.0,
+        "stockout_pct": 16.9,
+        "yaroqsizlik": 69.9,
+        "stockout": 148.1,
+        "jami_yoqotish": 218.0,
+        "sof_natija": -52.4
+      },
+      "C": {
+        "zaxira_ozgarishi_pct": -20.0,
+        "zaxira": 5600.0,
+        "naqd_pul": 1400.0,
+        "stockout_pct": 11.9,
+        "yaroqsizlik": 351.3,
+        "stockout": 32.2,
+        "jami_yoqotish": 383.4,
+        "sof_natija": 66.3
+      },
+      "Jami": {
+        "zaxira_ozgarishi_pct": -20.0,
+        "zaxira": 14880.0,
+        "naqd_pul": 3720.0,
+        "stockout_pct": 23.9,
+        "yaroqsizlik": 441.3,
+        "stockout": 1212.5,
+        "jami_yoqotish": 1653.8,
+        "sof_natija": -296.2
+      }
+    },
+    "Muqobil reja": {
+      "A": {
+        "zaxira_ozgarishi_pct": 25.0,
+        "zaxira": 7750.0,
+        "naqd_pul": -1550.0,
+        "stockout_pct": 8.2,
+        "yaroqsizlik": 31.4,
+        "stockout": 323.2,
+        "jami_yoqotish": 354.6,
+        "sof_natija": 387.6
+      },
+      "B": {
+        "zaxira_ozgarishi_pct": 0.0,
+        "zaxira": 5400.0,
+        "naqd_pul": 0.0,
+        "stockout_pct": 8.9,
+        "yaroqsizlik": 87.4,
+        "stockout": 78.2,
+        "jami_yoqotish": 165.6,
+        "sof_natija": 0.0
+      },
+      "C": {
+        "zaxira_ozgarishi_pct": -50.0,
+        "zaxira": 3500.0,
+        "naqd_pul": 3500.0,
+        "stockout_pct": 23.9,
+        "yaroqsizlik": 219.5,
+        "stockout": 64.5,
+        "jami_yoqotish": 284.0,
+        "sof_natija": 165.7
+      },
+      "Jami": {
+        "zaxira_ozgarishi_pct": -10.5,
+        "zaxira": 16650.0,
+        "naqd_pul": 1950.0,
+        "stockout_pct": 9.2,
+        "yaroqsizlik": 338.4,
+        "stockout": 465.9,
+        "jami_yoqotish": 804.2,
+        "sof_natija": 553.3
+      }
+    }
+  },
+  "xulosa": {
+    "moliya_qoplash_oy": 12.6,
+    "naqd_farq": 1770.0,
+    "oylik_farq": 850.0,
+    "farq_qoplash_oy": 2.1,
+    "muqobil_yillik": 6640.0,
+    "moliya_yillik": -3554.0,
+    "stockout_vs_yaroq_pct": 46.0
+  }
+}

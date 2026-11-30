@@ -1,0 +1,20 @@
+table dim_dorixona
+	lineageTag: 03c35e86-b282-5959-b93f-c58e1c368149
+
+	column dorixona_id
+		dataType: string
+		lineageTag: 608eb070-a1cb-5967-9c11-4b48c90b54b9
+		summarizeBy: none
+		sourceColumn: dorixona_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_dorixona = m
+		mode: import
+		source =
+				let
+				    Source = Table.Distinct(Table.SelectColumns(sotuvlar, {"dorixona_id"}))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

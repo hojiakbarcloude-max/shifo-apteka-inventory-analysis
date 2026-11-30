@@ -1,0 +1,140 @@
+table yoqotishlar_oylik
+	lineageTag: 3a283bd4-d7d5-544d-b3e0-523f4c357193
+
+	column davr
+		dataType: string
+		lineageTag: e79e26f0-00bf-5599-a9f4-53565bb1f159
+		summarizeBy: none
+		sourceColumn: davr
+
+		annotation SummarizationSetBy = Automatic
+
+	column sinf
+		dataType: string
+		lineageTag: c7e68316-8121-55b0-bb38-fe2cf55d60b7
+		summarizeBy: none
+		sourceColumn: sinf
+
+		annotation SummarizationSetBy = Automatic
+
+	column daromad
+		dataType: double
+		formatString: #,0
+		lineageTag: 6aca6326-cebc-5752-b1f7-9f6447b3e810
+		summarizeBy: sum
+		sourceColumn: daromad
+
+		annotation SummarizationSetBy = Automatic
+
+	column zaxira_qiymati
+		dataType: double
+		formatString: #,0
+		lineageTag: 99dc9b9a-46de-5e90-8e46-f1fadae285ba
+		summarizeBy: sum
+		sourceColumn: zaxira_qiymati
+
+		annotation SummarizationSetBy = Automatic
+
+	column stockout_darajasi_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: 6af300a2-75ed-54de-8206-fb19b15f29bd
+		summarizeBy: none
+		sourceColumn: stockout_darajasi_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column yaroqsizlik_yoqotishi
+		dataType: double
+		formatString: #,0
+		lineageTag: 2e920121-0e3a-505a-acf4-489c9ad273e5
+		summarizeBy: sum
+		sourceColumn: yaroqsizlik_yoqotishi
+
+		annotation SummarizationSetBy = Automatic
+
+	column yoqotilgan_sotuv
+		dataType: double
+		formatString: #,0
+		lineageTag: 3c940d30-a865-5676-a39d-936125a7f7e4
+		summarizeBy: sum
+		sourceColumn: yoqotilgan_sotuv
+
+		annotation SummarizationSetBy = Automatic
+
+	column yoqotilgan_yalpi_foyda
+		dataType: double
+		formatString: #,0
+		lineageTag: 2f3d61a2-97c1-5947-90f8-8157565aa81d
+		summarizeBy: sum
+		sourceColumn: yoqotilgan_yalpi_foyda
+
+		annotation SummarizationSetBy = Automatic
+
+	column jami_yoqotish
+		dataType: double
+		formatString: #,0
+		lineageTag: 91c4a75a-5df9-594b-a239-176fe394784a
+		summarizeBy: sum
+		sourceColumn: jami_yoqotish
+
+		annotation SummarizationSetBy = Automatic
+
+	column katta_yoqotish
+		dataType: string
+		lineageTag: a7d040eb-1421-5711-a7ae-327fbd716cd5
+		summarizeBy: none
+		sourceColumn: katta_yoqotish
+
+		annotation SummarizationSetBy = Automatic
+
+	column tarmoq_yaroqsizlik_yoqotishi
+		dataType: double
+		formatString: #,0
+		lineageTag: 0a3923bd-ea69-5749-a476-f3a28ff82e86
+		summarizeBy: sum
+		sourceColumn: tarmoq_yaroqsizlik_yoqotishi
+
+		annotation SummarizationSetBy = Automatic
+
+	column tarmoq_yoqotilgan_yalpi_foyda
+		dataType: double
+		formatString: #,0
+		lineageTag: 58d90437-48f4-5d19-8ec5-327afd1bdf0d
+		summarizeBy: sum
+		sourceColumn: tarmoq_yoqotilgan_yalpi_foyda
+
+		annotation SummarizationSetBy = Automatic
+
+	column tarmoq_jami_yoqotish
+		dataType: double
+		formatString: #,0
+		lineageTag: abfa3ff1-83e6-5ee1-bb0c-f438257d8a7d
+		summarizeBy: sum
+		sourceColumn: tarmoq_jami_yoqotish
+
+		annotation SummarizationSetBy = Automatic
+
+	column oy
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 835e9574-5637-5a77-aa9d-60df66491541
+		summarizeBy: none
+		sourceColumn: oy
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition yoqotishlar_oylik = m
+		mode: import
+		source =
+				let
+				    Source = fnCsv("yoqotishlar.csv"),
+				    Rows = Table.SelectRows(Source, each Text.StartsWith([davr], "20") and [sinf] <> "Jami"),
+				    Typed = Table.TransformColumnTypes(Rows, {{"daromad", type number}, {"zaxira_qiymati", type number}, {"stockout_darajasi_pct", type number}, {"yaroqsizlik_yoqotishi", type number}, {"yoqotilgan_sotuv", type number}, {"yoqotilgan_yalpi_foyda", type number}, {"jami_yoqotish", type number}, {"tarmoq_yaroqsizlik_yoqotishi", type number}, {"tarmoq_yoqotilgan_yalpi_foyda", type number}, {"tarmoq_jami_yoqotish", type number}}, "en-US"),
+				    Final = Table.AddColumn(Typed, "oy", each Date.FromText([davr] & "-01", "en-US"), type date)
+				in
+				    Final
+
+	annotation PBI_ResultType = Table

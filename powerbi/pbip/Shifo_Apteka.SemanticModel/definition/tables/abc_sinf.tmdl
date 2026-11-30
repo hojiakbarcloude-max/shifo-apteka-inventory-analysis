@@ -1,0 +1,92 @@
+table abc_sinf
+	lineageTag: 73440d90-829b-574d-8e4a-f8349ae55ae8
+
+	column sinf
+		dataType: string
+		lineageTag: a400e2f4-e9c8-5922-ad45-9ef9c5a0dd0d
+		summarizeBy: none
+		sourceColumn: sinf
+
+		annotation SummarizationSetBy = Automatic
+
+	column sku_soni
+		dataType: int64
+		lineageTag: 416699d4-b560-5189-84fa-40bbd45f47b9
+		summarizeBy: none
+		sourceColumn: sku_soni
+
+		annotation SummarizationSetBy = Automatic
+
+	column sku_ulushi_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: 3f4441f4-bc20-547c-8f71-1d6530cca83c
+		summarizeBy: none
+		sourceColumn: sku_ulushi_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column daromad_ulushi_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: 1fb5c86c-7ee9-50cd-8c3a-d0b51361617c
+		summarizeBy: none
+		sourceColumn: daromad_ulushi_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column zaxira_ulushi_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: cfd8c869-6586-5710-9def-8fb2e5c2042c
+		summarizeBy: none
+		sourceColumn: zaxira_ulushi_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column stockout_darajasi_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: cec917a8-29bc-50e4-bb47-bad40c335b1d
+		summarizeBy: none
+		sourceColumn: stockout_darajasi_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column yaroqsizlik_darajasi_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: b04bc6a0-4c94-574b-8e6c-3a448ed154ac
+		summarizeBy: none
+		sourceColumn: yaroqsizlik_darajasi_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column days_of_cover
+		dataType: double
+		formatString: 0.0
+		lineageTag: 35ef7cd5-5fd7-559c-803c-a55d548d56ac
+		summarizeBy: none
+		sourceColumn: days_of_cover
+
+		annotation SummarizationSetBy = Automatic
+
+	column zaxira_daromad_nisbati
+		dataType: double
+		formatString: 0.0
+		lineageTag: bb1dce61-9a72-5328-895c-d4aeefb1a8d9
+		summarizeBy: none
+		sourceColumn: zaxira_daromad_nisbati
+
+		annotation SummarizationSetBy = Automatic
+
+	partition abc_sinf = m
+		mode: import
+		source =
+				let
+				    Source = fnCsv("abc_sinf_xulosa.csv"),
+				    Typed = Table.TransformColumnTypes(Source, {{"sku_soni", Int64.Type}, {"sku_ulushi_pct", type number}, {"daromad_ulushi_pct", type number}, {"zaxira_ulushi_pct", type number}, {"stockout_darajasi_pct", type number}, {"yaroqsizlik_darajasi_pct", type number}, {"days_of_cover", type number}, {"zaxira_daromad_nisbati", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
