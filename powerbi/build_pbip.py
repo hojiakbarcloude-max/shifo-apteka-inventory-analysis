@@ -16,7 +16,8 @@ qayta yaratadi (Desktop'da qilingan qo'lda o'zgarishlar yo'qoladi).
 Ishga tushirish:  python powerbi/build_pbip.py   (loyiha ildizidan)
 """
 import json
-import shutil
+import os
+import stat
 import uuid
 from pathlib import Path
 
@@ -173,13 +174,16 @@ RETURN
     ("Reja: oylik sof natija", "CALCULATE ( SUM ( rejalar[oylik_sof_natija] ), rejalar[sinf] = \"Jami\" )", "#,0", "Rejalar"),
     ("Reja: bo'shaydigan naqd pul", "CALCULATE ( SUM ( rejalar[bosh_naqd_pul] ), rejalar[sinf] = \"Jami\" )", "#,0", "Rejalar"),
     ("Reja: oylik jami yo'qotish", "CALCULATE ( SUM ( rejalar[oylik_jami_yoqotish] ), rejalar[sinf] = \"Jami\" )", "#,0", "Rejalar"),
+    ("Naqd pul, mln", "DIVIDE ( [Reja: bo'shaydigan naqd pul], 1e6 )", "#,0", "Rejalar"),
+    ("Jami yo'qotish, mln", "DIVIDE ( [Reja: oylik jami yo'qotish], 1e6 )", "#,0", "Rejalar"),
+    ("Sof natija, mln", "DIVIDE ( [Reja: oylik sof natija], 1e6 )", "+#,0;-#,0;0", "Rejalar"),
     ("Oylik natija rangi", "IF ( [Reja: oylik sof natija] >= 0, \"#0CA30C\", \"#D03B3B\" )", None, "Rejalar"),
     # 3-sahifa: eng yaxshi / eng past 5 dorixona (bo'sh qatorlar jadvalda ko'rinmaydi)
     ("Past reyting", "RANKX ( ALL ( dim_dorixona ), [Daromad (namuna)], , ASC, DENSE )", "0", "Dorixonalar"),
-    ("Top 5: daromad", "IF ( [Dorixona reytingi] <= 5, [Daromad (namuna)] )", "#,0", "Dorixonalar"),
+    ("Top 5: daromad", "IF ( [Dorixona reytingi] <= 5, [Daromad (namuna)] / 1e6 )", "#,0", "Dorixonalar"),
     ("Top 5: days of cover", "IF ( [Dorixona reytingi] <= 5, [Days of cover] )", "0.0", "Dorixonalar"),
     ("Top 5: stock-out", "IF ( [Dorixona reytingi] <= 5, [Stock-out darajasi (%)] )", "0.0%", "Dorixonalar"),
-    ("Past 5: daromad", "IF ( [Past reyting] <= 5, [Daromad (namuna)] )", "#,0", "Dorixonalar"),
+    ("Past 5: daromad", "IF ( [Past reyting] <= 5, [Daromad (namuna)] / 1e6 )", "#,0", "Dorixonalar"),
     ("Past 5: days of cover", "IF ( [Past reyting] <= 5, [Days of cover] )", "0.0", "Dorixonalar"),
     ("Past 5: stock-out", "IF ( [Past reyting] <= 5, [Stock-out darajasi (%)] )", "0.0%", "Dorixonalar"),
 ]
@@ -313,7 +317,8 @@ def _select(field, aliases):
             "Name": f"Sum({table}.{field[2]})", "NativeReferenceName": field[2]}
 
 
-def visual(vtype, x, y, w, h, roles=None, title=None, objects=None, order_by=None, vc_extra=None):
+def visual(vtype, x, y, w, h, roles=None, title=None, objects=None, order_by=None, vc_extra=None,
+           names=None):
     """Bitta vizual konteyner. roles: {"Category": [field], "Y": [field, ...]}."""
     name = tag("v", vtype, str(x), str(y))[:20].replace("-", "")
     sv = {"visualType": vtype, "drillFilterOtherVisuals": True}
@@ -337,6 +342,9 @@ def visual(vtype, x, y, w, h, roles=None, title=None, objects=None, order_by=Non
             q["OrderBy"] = [{"Direction": 2, "Expression": key}]
             q["From"] = [{"Name": a, "Entity": t, "Type": 0} for t, a in aliases.items()]
         sv["projections"] = proj
+        if names:  # ustun sarlavhalari: {maydon nomi: ko'rinadigan nom}
+            sv["columnProperties"] = {sel["Name"]: {"displayName": names[sel["NativeReferenceName"]]}
+                                      for sel in selects if sel["NativeReferenceName"] in names}
         sv["prototypeQuery"] = q
     if objects:
         sv["objects"] = objects
@@ -415,9 +423,12 @@ def page1():
                     "selector": {"data": [{"dataViewWildcard": {"matchingOption": 1}}]}}],
                 "valueAxis": [{"properties": {"labelDisplayUnits": lit("1000000D")}}]}),
         visual("tableEx", 650, 465, 610, 245,
-               {"Values": [col("rejalar", "reja"), meas("Reja: bo'shaydigan naqd pul"),
-                           meas("Reja: oylik jami yo'qotish"), meas("Reja: oylik sof natija")]},
-               "Ikki reja: naqd pul va oylik natija (so'm)", {"total": NO_TOTAL}),
+               {"Values": [col("rejalar", "reja"), meas("Naqd pul, mln"),
+                           meas("Jami yo'qotish, mln"), meas("Sof natija, mln")]},
+               "Ikki reja: naqd pul va oylik natija, mln so'm", {"total": NO_TOTAL},
+               names={"reja": "Reja", "Naqd pul, mln": "Bo'shaydigan naqd pul (bir marta)",
+                      "Jami yo'qotish, mln": "Oylik jami yo'qotish",
+                      "Sof natija, mln": "Oylik sof natija"}),
     ]
 
 
@@ -448,7 +459,10 @@ def page2():
                            col("abc_sinf", "daromad_ulushi_pct"), col("abc_sinf", "zaxira_ulushi_pct"),
                            col("abc_sinf", "zaxira_daromad_nisbati"), col("abc_sinf", "stockout_darajasi_pct"),
                            col("abc_sinf", "yaroqsizlik_darajasi_pct")]},
-               "ABC jadvali (Python natijasi, %)", {"total": NO_TOTAL}),
+               "ABC jadvali (Python natijasi, %)", {"total": NO_TOTAL},
+               names={"sinf": "Sinf", "sku_soni": "SKU", "daromad_ulushi_pct": "Daromad ulushi",
+                      "zaxira_ulushi_pct": "Zaxira ulushi", "zaxira_daromad_nisbati": "Zaxira ÷ daromad",
+                      "stockout_darajasi_pct": "Stock-out", "yaroqsizlik_darajasi_pct": "Yaroqsizlik"}),
     ]
 
 
@@ -468,11 +482,15 @@ def page3():
         visual("tableEx", 440, 80, 400, 210,
                {"Values": [col("dim_dorixona", "dorixona_id"), meas("Top 5: daromad"),
                            meas("Top 5: days of cover"), meas("Top 5: stock-out")]},
-               "Eng yaxshi 5 dorixona", {"total": NO_TOTAL}, order_by=meas("Top 5: daromad")),
+               "Eng yaxshi 5 dorixona", {"total": NO_TOTAL}, order_by=meas("Top 5: daromad"),
+               names={"dorixona_id": "Dorixona", "Top 5: daromad": "Daromad, mln",
+                      "Top 5: days of cover": "Kun", "Top 5: stock-out": "Stock-out"}),
         visual("tableEx", 860, 80, 400, 210,
                {"Values": [col("dim_dorixona", "dorixona_id"), meas("Past 5: daromad"),
                            meas("Past 5: days of cover"), meas("Past 5: stock-out")]},
-               "Eng past 5 dorixona", {"total": NO_TOTAL}, order_by=meas("Past 5: daromad")),
+               "Eng past 5 dorixona", {"total": NO_TOTAL}, order_by=meas("Past 5: daromad"),
+               names={"dorixona_id": "Dorixona", "Past 5: daromad": "Daromad, mln",
+                      "Past 5: days of cover": "Kun", "Past 5: stock-out": "Stock-out"}),
         visual("clusteredBarChart", 440, 305, 400, 405,
                {"Category": [col("dim_dorixona", "dorixona_id")], "Y": [meas("Days of cover")]},
                "Days of cover: dorixona bo'yicha, kun",
@@ -480,8 +498,8 @@ def page3():
         visual("pivotTable", 860, 305, 400, 405,
                {"Rows": [col("dim_dorixona", "dorixona_id")], "Columns": [col("dim_sinf", "sinf")],
                 "Values": [meas("Days of cover")]},
-               "Days of cover: dorixona × sinf, kun",
-               {"subTotals": [{"properties": {"rowSubtotals": lit("false"), "columnSubtotals": lit("false")}}],
+               "Days of cover: dorixona × sinf, kun", names={"dorixona_id": "Dorixona"},
+               objects={"subTotals": [{"properties": {"rowSubtotals": lit("false"), "columnSubtotals": lit("false")}}],
                 # kenglik berilmasa 22.8 / 94.6 qiymatlari "2…" / "9…" bo'lib qirqiladi
                 "columnWidth": [{"properties": {"value": lit("80D")},
                                  "selector": {"metadata": f"{M}.Days of cover"}}]}),
@@ -500,9 +518,26 @@ def write(path: Path, text: str):
     path.write_text(text.replace("\r\n", "\n"), encoding="utf-8")
 
 
+def _clean(folder: Path):
+    """Eski PBIP ni o'chiradi. Desktop ba'zi papkalarni ReadOnly qiladi; boshqa jarayon band
+    qilgan bo'sh papka qolishi mumkin — u zararsiz (git bo'sh papkani saqlamaydi)."""
+    for root, dirs, files in os.walk(folder, topdown=False):
+        for f in files:
+            fp = os.path.join(root, f)
+            os.chmod(fp, stat.S_IWRITE)
+            os.remove(fp)
+        for d in dirs:
+            dp = os.path.join(root, d)
+            os.chmod(dp, stat.S_IWRITE)
+            try:
+                os.rmdir(dp)
+            except OSError:
+                pass
+
+
 def build():
     if OUT.exists():
-        shutil.rmtree(OUT)
+        _clean(OUT)
     d = SM / "definition"
     names = [t["name"] for t in TABLES] + ["_Olchovlar"]
     write(d / "database.tmdl", "database\n\tcompatibilityLevel: 1600\n")

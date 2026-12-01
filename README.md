@@ -65,7 +65,8 @@ Shifo_Apteka/
 │   └── build/                           # .docx va .pptx yaratuvchi skriptlar (Node.js)
 └── docs/
     ├── business_analysis.md             # 7-vazifa: 10 savolga javob, e'tirozlar
-    └── project_documentation.md         # texnik hujjat: qarorlar, taxminlar, tekshiruvlar
+    ├── project_documentation.md         # texnik hujjat: qarorlar, taxminlar, tekshiruvlar
+    └── soft_skills_hr_case.md           # Soft Skills: ma'lumot axloqi, HR keysi (a–f)
 ```
 
 ## Ishga tushirish

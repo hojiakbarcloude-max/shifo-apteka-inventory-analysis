@@ -127,4 +127,3 @@ table kpi_sinf
 				    Typed
 
 	annotation PBI_ResultType = Table
-

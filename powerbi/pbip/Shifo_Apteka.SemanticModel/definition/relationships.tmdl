@@ -29,4 +29,3 @@ relationship d303f122-8995-5c26-912f-fa53b2bfbe63
 relationship 9055cbb4-3b5d-5c80-b943-b62e9d82298a
 	fromColumn: kpi_dorixona.dorixona_id
 	toColumn: dim_dorixona.dorixona_id
-

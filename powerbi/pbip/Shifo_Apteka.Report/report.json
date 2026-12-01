@@ -1,0 +1,241 @@
+{
+  "config": "{\"version\": \"5.43\", \"themeCollection\": {}, \"activeSectionIndex\": 0}",
+  "layoutOptimization": 0,
+  "resourcePackages": [],
+  "sections": [
+    {
+      "config": "{}",
+      "displayName": "Umumiy manzara",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.0,
+      "name": "ReportSection1",
+      "ordinal": 0,
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 8,
+          "z": 0,
+          "width": 1240,
+          "height": 72,
+          "config": "{\"name\": \"f5d786d4f66f5273a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 8, \"z\": 0, \"width\": 1240, \"height\": 72}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Umumiy manzara: zaxira C sinfda ortiqcha, A sinfda yetishmaydi\", \"textStyle\": {\"fontSize\": \"18pt\", \"fontWeight\": \"bold\", \"color\": \"#12343B\"}}]}, {\"textRuns\": [{\"value\": \"Tarmoq (120 dorixona = 15 dorixonalik namuna × 8), oylik, so'm · 2025\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#52514E\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 90,
+          "z": 0,
+          "width": 250,
+          "height": 105,
+          "config": "{\"name\": \"45bb2b99aec25439a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 90, \"z\": 0, \"width\": 250, \"height\": 105}}], \"singleVisual\": {\"visualType\": \"card\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Values\": [{\"queryRef\": \"_Olchovlar.Oylik daromad (tarmoq)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Olchovlar\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Oylik daromad (tarmoq)\"}, \"Name\": \"_Olchovlar.Oylik daromad (tarmoq)\", \"NativeReferenceName\": \"Oylik daromad (tarmoq)\"}]}, \"objects\": {\"labels\": [{\"properties\": {\"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1000000000D\"}}}, \"labelPrecision\": {\"expr\": {\"Literal\": {\"Value\": \"1L\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Oylik daromad, mlrd so''m'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 280,
+          "y": 90,
+          "z": 0,
+          "width": 250,
+          "height": 105,
+          "config": "{\"name\": \"4b38a3a6c8e55ac48\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 280, \"y\": 90, \"z\": 0, \"width\": 250, \"height\": 105}}], \"singleVisual\": {\"visualType\": \"card\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Values\": [{\"queryRef\": \"_Olchovlar.Zaxira (tarmoq)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Olchovlar\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Zaxira (tarmoq)\"}, \"Name\": \"_Olchovlar.Zaxira (tarmoq)\", \"NativeReferenceName\": \"Zaxira (tarmoq)\"}]}, \"objects\": {\"labels\": [{\"properties\": {\"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1000000000D\"}}}, \"labelPrecision\": {\"expr\": {\"Literal\": {\"Value\": \"1L\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Zaxira, mlrd so''m'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 540,
+          "y": 90,
+          "z": 0,
+          "width": 250,
+          "height": 105,
+          "config": "{\"name\": \"a0bf1d3824ba55fa9\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 540, \"y\": 90, \"z\": 0, \"width\": 250, \"height\": 105}}], \"singleVisual\": {\"visualType\": \"card\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Values\": [{\"queryRef\": \"_Olchovlar.Yaroqsizlik yo'qotishi (so'm)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Olchovlar\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Yaroqsizlik yo'qotishi (so'm)\"}, \"Name\": \"_Olchovlar.Yaroqsizlik yo'qotishi (so'm)\", \"NativeReferenceName\": \"Yaroqsizlik yo'qotishi (so'm)\"}]}, \"objects\": {\"labels\": [{\"properties\": {\"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1000000D\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#EB6834'\"}}}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Yaroqsizlik, mln/oy (ko''rinadi)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 800,
+          "y": 90,
+          "z": 0,
+          "width": 250,
+          "height": 105,
+          "config": "{\"name\": \"ef4d7dcba6fd5936a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 800, \"y\": 90, \"z\": 0, \"width\": 250, \"height\": 105}}], \"singleVisual\": {\"visualType\": \"card\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Values\": [{\"queryRef\": \"_Olchovlar.Yo'qotilgan yalpi foyda (so'm)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Olchovlar\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Yo'qotilgan yalpi foyda (so'm)\"}, \"Name\": \"_Olchovlar.Yo'qotilgan yalpi foyda (so'm)\", \"NativeReferenceName\": \"Yo'qotilgan yalpi foyda (so'm)\"}]}, \"objects\": {\"labels\": [{\"properties\": {\"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1000000D\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#6250D6'\"}}}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Stock-out foyda yo''qotishi, mln/oy (ko''rinmaydi)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1060,
+          "y": 90,
+          "z": 0,
+          "width": 200,
+          "height": 105,
+          "config": "{\"name\": \"2f8e62eb32e959b9b\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1060, \"y\": 90, \"z\": 0, \"width\": 200, \"height\": 105}}], \"singleVisual\": {\"visualType\": \"slicer\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Values\": [{\"queryRef\": \"dim_oy.oy_nomi\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_oy\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"oy_nomi\"}, \"Name\": \"dim_oy.oy_nomi\", \"NativeReferenceName\": \"oy_nomi\"}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Oy'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 210,
+          "z": 0,
+          "width": 610,
+          "height": 245,
+          "config": "{\"name\": \"701de8de409b53428\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 210, \"z\": 0, \"width\": 610, \"height\": 245}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Category\": [{\"queryRef\": \"dim_oy.oy_nomi\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Olchovlar.Oylik daromad (tarmoq)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_oy\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Olchovlar\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"oy_nomi\"}, \"Name\": \"dim_oy.oy_nomi\", \"NativeReferenceName\": \"oy_nomi\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Oylik daromad (tarmoq)\"}, \"Name\": \"_Olchovlar.Oylik daromad (tarmoq)\", \"NativeReferenceName\": \"Oylik daromad (tarmoq)\"}]}, \"objects\": {\"dataPoint\": [{\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#2A78D6'\"}}}}}}}], \"valueAxis\": [{\"properties\": {\"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1000000000D\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Oylik daromad dinamikasi, tarmoq'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 465,
+          "z": 0,
+          "width": 610,
+          "height": 245,
+          "config": "{\"name\": \"89c2b8821009573e9\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 465, \"z\": 0, \"width\": 610, \"height\": 245}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Category\": [{\"queryRef\": \"dim_oy.oy_nomi\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Olchovlar.Yaroqsizlik yo'qotishi (so'm)\"}, {\"queryRef\": \"_Olchovlar.Yo'qotilgan yalpi foyda (so'm)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_oy\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Olchovlar\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"oy_nomi\"}, \"Name\": \"dim_oy.oy_nomi\", \"NativeReferenceName\": \"oy_nomi\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Yaroqsizlik yo'qotishi (so'm)\"}, \"Name\": \"_Olchovlar.Yaroqsizlik yo'qotishi (so'm)\", \"NativeReferenceName\": \"Yaroqsizlik yo'qotishi (so'm)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Yo'qotilgan yalpi foyda (so'm)\"}, \"Name\": \"_Olchovlar.Yo'qotilgan yalpi foyda (so'm)\", \"NativeReferenceName\": \"Yo'qotilgan yalpi foyda (so'm)\"}]}, \"objects\": {\"dataPoint\": [{\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#EB6834'\"}}}}}}, \"selector\": {\"metadata\": \"_Olchovlar.Yaroqsizlik yo'qotishi (so'm)\"}}, {\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#6250D6'\"}}}}}}, \"selector\": {\"metadata\": \"_Olchovlar.Yo'qotilgan yalpi foyda (so'm)\"}}], \"valueAxis\": [{\"properties\": {\"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1000000D\"}}}}}], \"legend\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"position\": {\"expr\": {\"Literal\": {\"Value\": \"'Top'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Ikki yo''qotish har oy, mln so''m'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 650,
+          "y": 210,
+          "z": 0,
+          "width": 610,
+          "height": 245,
+          "config": "{\"name\": \"dfec11b7762a52d5a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 210, \"z\": 0, \"width\": 610, \"height\": 245}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Category\": [{\"queryRef\": \"rejalar.reja\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Olchovlar.Reja: oylik sof natija\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"rejalar\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Olchovlar\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"reja\"}, \"Name\": \"rejalar.reja\", \"NativeReferenceName\": \"reja\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Reja: oylik sof natija\"}, \"Name\": \"_Olchovlar.Reja: oylik sof natija\", \"NativeReferenceName\": \"Reja: oylik sof natija\"}]}, \"objects\": {\"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1000000D\"}}}}}], \"dataPoint\": [{\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"_Olchovlar\"}}, \"Property\": \"Oylik natija rangi\"}}}}}}, \"selector\": {\"data\": [{\"dataViewWildcard\": {\"matchingOption\": 1}}]}}], \"valueAxis\": [{\"properties\": {\"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1000000D\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Oylik sof natija hozirgi holatga nisbatan, mln so''m'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 650,
+          "y": 465,
+          "z": 0,
+          "width": 610,
+          "height": 245,
+          "config": "{\"name\": \"7fda1cbaba5e56ed9\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 465, \"z\": 0, \"width\": 610, \"height\": 245}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Values\": [{\"queryRef\": \"rejalar.reja\"}, {\"queryRef\": \"_Olchovlar.Naqd pul, mln\"}, {\"queryRef\": \"_Olchovlar.Jami yo'qotish, mln\"}, {\"queryRef\": \"_Olchovlar.Sof natija, mln\"}]}, \"columnProperties\": {\"rejalar.reja\": {\"displayName\": \"Reja\"}, \"_Olchovlar.Naqd pul, mln\": {\"displayName\": \"Bo'shaydigan naqd pul (bir marta)\"}, \"_Olchovlar.Jami yo'qotish, mln\": {\"displayName\": \"Oylik jami yo'qotish\"}, \"_Olchovlar.Sof natija, mln\": {\"displayName\": \"Oylik sof natija\"}}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"rejalar\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Olchovlar\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"reja\"}, \"Name\": \"rejalar.reja\", \"NativeReferenceName\": \"reja\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Naqd pul, mln\"}, \"Name\": \"_Olchovlar.Naqd pul, mln\", \"NativeReferenceName\": \"Naqd pul, mln\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Jami yo'qotish, mln\"}, \"Name\": \"_Olchovlar.Jami yo'qotish, mln\", \"NativeReferenceName\": \"Jami yo'qotish, mln\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Sof natija, mln\"}, \"Name\": \"_Olchovlar.Sof natija, mln\", \"NativeReferenceName\": \"Sof natija, mln\"}]}, \"objects\": {\"total\": [{\"properties\": {\"totals\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Ikki reja: naqd pul va oylik natija, mln so''m'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ],
+      "width": 1280.0
+    },
+    {
+      "config": "{}",
+      "displayName": "ABC sinflari",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.0,
+      "name": "ReportSection2",
+      "ordinal": 1,
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 8,
+          "z": 0,
+          "width": 1240,
+          "height": 62,
+          "config": "{\"name\": \"f5d786d4f66f5273a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 8, \"z\": 0, \"width\": 1240, \"height\": 62}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"ABC sinflari: zaxira daromadga teskari taqsimlangan\", \"textStyle\": {\"fontSize\": \"18pt\", \"fontWeight\": \"bold\", \"color\": \"#12343B\"}}]}, {\"textRuns\": [{\"value\": \"A daromadning 78% ini beradi va zaxiraning 33% ini oladi; C 5% beradi va 38% oladi\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#52514E\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 80,
+          "z": 0,
+          "width": 620,
+          "height": 380,
+          "config": "{\"name\": \"cc35365623915f529\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 80, \"z\": 0, \"width\": 620, \"height\": 380}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Category\": [{\"queryRef\": \"dim_sinf.sinf_nomi\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Olchovlar.Daromad ulushi\"}, {\"queryRef\": \"_Olchovlar.Zaxira ulushi\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_sinf\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Olchovlar\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"sinf_nomi\"}, \"Name\": \"dim_sinf.sinf_nomi\", \"NativeReferenceName\": \"sinf_nomi\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Daromad ulushi\"}, \"Name\": \"_Olchovlar.Daromad ulushi\", \"NativeReferenceName\": \"Daromad ulushi\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Zaxira ulushi\"}, \"Name\": \"_Olchovlar.Zaxira ulushi\", \"NativeReferenceName\": \"Zaxira ulushi\"}]}, \"objects\": {\"dataPoint\": [{\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#2A78D6'\"}}}}}}, \"selector\": {\"metadata\": \"_Olchovlar.Daromad ulushi\"}}, {\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#1BAF7A'\"}}}}}}, \"selector\": {\"metadata\": \"_Olchovlar.Zaxira ulushi\"}}], \"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}], \"legend\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"position\": {\"expr\": {\"Literal\": {\"Value\": \"'Top'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Daromad ulushi va zaxira ulushi'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 660,
+          "y": 80,
+          "z": 0,
+          "width": 600,
+          "height": 185,
+          "config": "{\"name\": \"0e94f09816af5d74a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 660, \"y\": 80, \"z\": 0, \"width\": 600, \"height\": 185}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Category\": [{\"queryRef\": \"dim_sinf.sinf\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Olchovlar.Stock-out darajasi (%)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_sinf\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Olchovlar\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"sinf\"}, \"Name\": \"dim_sinf.sinf\", \"NativeReferenceName\": \"sinf\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Stock-out darajasi (%)\"}, \"Name\": \"_Olchovlar.Stock-out darajasi (%)\", \"NativeReferenceName\": \"Stock-out darajasi (%)\"}]}, \"objects\": {\"dataPoint\": [{\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#6250D6'\"}}}}}}}], \"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Qayerda tovar tugaydi: stock-out darajasi'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 660,
+          "y": 275,
+          "z": 0,
+          "width": 600,
+          "height": 185,
+          "config": "{\"name\": \"374c44ae117d5b9aa\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 660, \"y\": 275, \"z\": 0, \"width\": 600, \"height\": 185}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Category\": [{\"queryRef\": \"dim_sinf.sinf\", \"active\": true}], \"Y\": [{\"queryRef\": \"Sum(abc_sinf.yaroqsizlik_darajasi_pct)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_sinf\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"abc_sinf\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"sinf\"}, \"Name\": \"dim_sinf.sinf\", \"NativeReferenceName\": \"sinf\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"yaroqsizlik_darajasi_pct\"}}, \"Function\": 0}, \"Name\": \"Sum(abc_sinf.yaroqsizlik_darajasi_pct)\", \"NativeReferenceName\": \"yaroqsizlik_darajasi_pct\"}]}, \"objects\": {\"dataPoint\": [{\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#EB6834'\"}}}}}}}], \"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Qayerda tovar buziladi: oylik yaroqsizlik, %'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 475,
+          "z": 0,
+          "width": 400,
+          "height": 235,
+          "config": "{\"name\": \"fdada2e4acf65a4ca\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 475, \"z\": 0, \"width\": 400, \"height\": 235}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Category\": [{\"queryRef\": \"dim_sinf.sinf\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Olchovlar.Days of cover\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_sinf\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Olchovlar\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"sinf\"}, \"Name\": \"dim_sinf.sinf\", \"NativeReferenceName\": \"sinf\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Days of cover\"}, \"Name\": \"_Olchovlar.Days of cover\", \"NativeReferenceName\": \"Days of cover\"}]}, \"objects\": {\"dataPoint\": [{\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#12343B'\"}}}}}}}], \"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Zaxira necha kunga yetadi (days of cover)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 440,
+          "y": 475,
+          "z": 0,
+          "width": 820,
+          "height": 235,
+          "config": "{\"name\": \"fc78ac0109dd5761b\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 440, \"y\": 475, \"z\": 0, \"width\": 820, \"height\": 235}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Values\": [{\"queryRef\": \"abc_sinf.sinf\"}, {\"queryRef\": \"abc_sinf.sku_soni\"}, {\"queryRef\": \"abc_sinf.daromad_ulushi_pct\"}, {\"queryRef\": \"abc_sinf.zaxira_ulushi_pct\"}, {\"queryRef\": \"abc_sinf.zaxira_daromad_nisbati\"}, {\"queryRef\": \"abc_sinf.stockout_darajasi_pct\"}, {\"queryRef\": \"abc_sinf.yaroqsizlik_darajasi_pct\"}]}, \"columnProperties\": {\"abc_sinf.sinf\": {\"displayName\": \"Sinf\"}, \"abc_sinf.sku_soni\": {\"displayName\": \"SKU\"}, \"abc_sinf.daromad_ulushi_pct\": {\"displayName\": \"Daromad ulushi\"}, \"abc_sinf.zaxira_ulushi_pct\": {\"displayName\": \"Zaxira ulushi\"}, \"abc_sinf.zaxira_daromad_nisbati\": {\"displayName\": \"Zaxira ÷ daromad\"}, \"abc_sinf.stockout_darajasi_pct\": {\"displayName\": \"Stock-out\"}, \"abc_sinf.yaroqsizlik_darajasi_pct\": {\"displayName\": \"Yaroqsizlik\"}}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"abc_sinf\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"sinf\"}, \"Name\": \"abc_sinf.sinf\", \"NativeReferenceName\": \"sinf\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"sku_soni\"}, \"Name\": \"abc_sinf.sku_soni\", \"NativeReferenceName\": \"sku_soni\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"daromad_ulushi_pct\"}, \"Name\": \"abc_sinf.daromad_ulushi_pct\", \"NativeReferenceName\": \"daromad_ulushi_pct\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"zaxira_ulushi_pct\"}, \"Name\": \"abc_sinf.zaxira_ulushi_pct\", \"NativeReferenceName\": \"zaxira_ulushi_pct\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"zaxira_daromad_nisbati\"}, \"Name\": \"abc_sinf.zaxira_daromad_nisbati\", \"NativeReferenceName\": \"zaxira_daromad_nisbati\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"stockout_darajasi_pct\"}, \"Name\": \"abc_sinf.stockout_darajasi_pct\", \"NativeReferenceName\": \"stockout_darajasi_pct\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"yaroqsizlik_darajasi_pct\"}, \"Name\": \"abc_sinf.yaroqsizlik_darajasi_pct\", \"NativeReferenceName\": \"yaroqsizlik_darajasi_pct\"}]}, \"objects\": {\"total\": [{\"properties\": {\"totals\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'ABC jadvali (Python natijasi, %)'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ],
+      "width": 1280.0
+    },
+    {
+      "config": "{}",
+      "displayName": "Dorixonalar",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.0,
+      "name": "ReportSection3",
+      "ordinal": 2,
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 8,
+          "z": 0,
+          "width": 1240,
+          "height": 62,
+          "config": "{\"name\": \"f5d786d4f66f5273a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 8, \"z\": 0, \"width\": 1240, \"height\": 62}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Dorixonalar: muammo dorixonada emas, sinfda\", \"textStyle\": {\"fontSize\": \"18pt\", \"fontWeight\": \"bold\", \"color\": \"#12343B\"}}]}, {\"textRuns\": [{\"value\": \"Namuna qiymatlari (bitta dorixona, yillik daromad). Har dorixonada C zaxirasi ~94 kunga, A ~6 kunga yetadi\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#52514E\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 80,
+          "z": 0,
+          "width": 400,
+          "height": 630,
+          "config": "{\"name\": \"cc35365623915f529\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 80, \"z\": 0, \"width\": 400, \"height\": 630}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Category\": [{\"queryRef\": \"dim_dorixona.dorixona_id\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Olchovlar.Daromad (namuna)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_dorixona\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Olchovlar\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"dorixona_id\"}, \"Name\": \"dim_dorixona.dorixona_id\", \"NativeReferenceName\": \"dorixona_id\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Daromad (namuna)\"}, \"Name\": \"_Olchovlar.Daromad (namuna)\", \"NativeReferenceName\": \"Daromad (namuna)\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Daromad (namuna)\"}}}]}, \"objects\": {\"dataPoint\": [{\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#2A78D6'\"}}}}}}}], \"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1000000000D\"}}}, \"labelPrecision\": {\"expr\": {\"Literal\": {\"Value\": \"1L\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Dorixonalar reytingi: yillik daromad, mlrd so''m'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 440,
+          "y": 80,
+          "z": 0,
+          "width": 400,
+          "height": 210,
+          "config": "{\"name\": \"8f638f64c6325cc19\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 440, \"y\": 80, \"z\": 0, \"width\": 400, \"height\": 210}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Values\": [{\"queryRef\": \"dim_dorixona.dorixona_id\"}, {\"queryRef\": \"_Olchovlar.Top 5: daromad\"}, {\"queryRef\": \"_Olchovlar.Top 5: days of cover\"}, {\"queryRef\": \"_Olchovlar.Top 5: stock-out\"}]}, \"columnProperties\": {\"dim_dorixona.dorixona_id\": {\"displayName\": \"Dorixona\"}, \"_Olchovlar.Top 5: daromad\": {\"displayName\": \"Daromad, mln\"}, \"_Olchovlar.Top 5: days of cover\": {\"displayName\": \"Kun\"}, \"_Olchovlar.Top 5: stock-out\": {\"displayName\": \"Stock-out\"}}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_dorixona\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Olchovlar\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"dorixona_id\"}, \"Name\": \"dim_dorixona.dorixona_id\", \"NativeReferenceName\": \"dorixona_id\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Top 5: daromad\"}, \"Name\": \"_Olchovlar.Top 5: daromad\", \"NativeReferenceName\": \"Top 5: daromad\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Top 5: days of cover\"}, \"Name\": \"_Olchovlar.Top 5: days of cover\", \"NativeReferenceName\": \"Top 5: days of cover\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Top 5: stock-out\"}, \"Name\": \"_Olchovlar.Top 5: stock-out\", \"NativeReferenceName\": \"Top 5: stock-out\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Top 5: daromad\"}}}]}, \"objects\": {\"total\": [{\"properties\": {\"totals\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Eng yaxshi 5 dorixona'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 860,
+          "y": 80,
+          "z": 0,
+          "width": 400,
+          "height": 210,
+          "config": "{\"name\": \"fbbf8a128fe95644b\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 860, \"y\": 80, \"z\": 0, \"width\": 400, \"height\": 210}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Values\": [{\"queryRef\": \"dim_dorixona.dorixona_id\"}, {\"queryRef\": \"_Olchovlar.Past 5: daromad\"}, {\"queryRef\": \"_Olchovlar.Past 5: days of cover\"}, {\"queryRef\": \"_Olchovlar.Past 5: stock-out\"}]}, \"columnProperties\": {\"dim_dorixona.dorixona_id\": {\"displayName\": \"Dorixona\"}, \"_Olchovlar.Past 5: daromad\": {\"displayName\": \"Daromad, mln\"}, \"_Olchovlar.Past 5: days of cover\": {\"displayName\": \"Kun\"}, \"_Olchovlar.Past 5: stock-out\": {\"displayName\": \"Stock-out\"}}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_dorixona\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Olchovlar\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"dorixona_id\"}, \"Name\": \"dim_dorixona.dorixona_id\", \"NativeReferenceName\": \"dorixona_id\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Past 5: daromad\"}, \"Name\": \"_Olchovlar.Past 5: daromad\", \"NativeReferenceName\": \"Past 5: daromad\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Past 5: days of cover\"}, \"Name\": \"_Olchovlar.Past 5: days of cover\", \"NativeReferenceName\": \"Past 5: days of cover\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Past 5: stock-out\"}, \"Name\": \"_Olchovlar.Past 5: stock-out\", \"NativeReferenceName\": \"Past 5: stock-out\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Past 5: daromad\"}}}]}, \"objects\": {\"total\": [{\"properties\": {\"totals\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Eng past 5 dorixona'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 440,
+          "y": 305,
+          "z": 0,
+          "width": 400,
+          "height": 405,
+          "config": "{\"name\": \"1ae5453d922250f49\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 440, \"y\": 305, \"z\": 0, \"width\": 400, \"height\": 405}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Category\": [{\"queryRef\": \"dim_dorixona.dorixona_id\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Olchovlar.Days of cover\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_dorixona\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Olchovlar\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"dorixona_id\"}, \"Name\": \"dim_dorixona.dorixona_id\", \"NativeReferenceName\": \"dorixona_id\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Days of cover\"}, \"Name\": \"_Olchovlar.Days of cover\", \"NativeReferenceName\": \"Days of cover\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Days of cover\"}}}]}, \"objects\": {\"dataPoint\": [{\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#12343B'\"}}}}}}}], \"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Days of cover: dorixona bo''yicha, kun'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 860,
+          "y": 305,
+          "z": 0,
+          "width": 400,
+          "height": 405,
+          "config": "{\"name\": \"7ddc29c84bb1514cb\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 860, \"y\": 305, \"z\": 0, \"width\": 400, \"height\": 405}}], \"singleVisual\": {\"visualType\": \"pivotTable\", \"drillFilterOtherVisuals\": true, \"projections\": {\"Rows\": [{\"queryRef\": \"dim_dorixona.dorixona_id\", \"active\": true}], \"Columns\": [{\"queryRef\": \"dim_sinf.sinf\"}], \"Values\": [{\"queryRef\": \"_Olchovlar.Days of cover\"}]}, \"columnProperties\": {\"dim_dorixona.dorixona_id\": {\"displayName\": \"Dorixona\"}}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_dorixona\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"dim_sinf\", \"Type\": 0}, {\"Name\": \"t2\", \"Entity\": \"_Olchovlar\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"dorixona_id\"}, \"Name\": \"dim_dorixona.dorixona_id\", \"NativeReferenceName\": \"dorixona_id\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"sinf\"}, \"Name\": \"dim_sinf.sinf\", \"NativeReferenceName\": \"sinf\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Days of cover\"}, \"Name\": \"_Olchovlar.Days of cover\", \"NativeReferenceName\": \"Days of cover\"}]}, \"objects\": {\"subTotals\": [{\"properties\": {\"rowSubtotals\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"columnSubtotals\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"columnWidth\": [{\"properties\": {\"value\": {\"expr\": {\"Literal\": {\"Value\": \"80D\"}}}}, \"selector\": {\"metadata\": \"_Olchovlar.Days of cover\"}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Days of cover: dorixona × sinf, kun'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ],
+      "width": 1280.0
+    }
+  ]
+}
