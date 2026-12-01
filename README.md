@@ -28,6 +28,20 @@ kamaytiradi. Batafsil: [docs/business_analysis.md](docs/business_analysis.md).
 
 ![Daromad va zaxira ulushi](reports/figures/abc_daromad_zaxira.png)
 
+## Topshiriladigan materiallar
+
+| # | Texnik topshiriq talabi | Fayl | Holat |
+|---|---|---|---|
+| 1 | SQL fayli: jadval va to'rtta so'rov | [sql/shifo_apteka.sql](sql/shifo_apteka.sql) | ✅ |
+| 2 | Python: generatsiya, KPI, ABC, ikki reja | [generate_data.py](python/generate_data.py), [shifo_apteka_analysis.py](python/shifo_apteka_analysis.py) | ✅ |
+| 2a | SQL ichida ikkita CREATE VIEW | `v_sinf_oylik`, `v_sku_yillik` (+ `v_dorixona_yillik`) | ✅ |
+| 3 | To'rtta natija fayli (.csv) | [data/results/](data/results) | ✅ |
+| 4 | Power BI fayli va PDF eksporti | [Shifo_Apteka.pbix](powerbi/Shifo_Apteka.pbix), [Shifo_Apteka_dashboard.pdf](powerbi/Shifo_Apteka_dashboard.pdf) | ✅ |
+| 5 | Tahliliy hujjat (4, 5, 7-vazifalar) | [analytical_report.docx](reports/analytical_report.docx), [business_analysis.md](docs/business_analysis.md) | ✅ |
+| 6 | Taqdimot, 5 slayd | [presentation.pptx](reports/presentation.pptx), [presentation.pdf](reports/presentation.pdf) | ✅ |
+| 7 | Jonli taqdimot, 10 daqiqa | [docs/presentation_script.md](docs/presentation_script.md) — nutq rejasi | 🎤 |
+| — | Soft Skills: ma'lumot axloqi keysi | [docs/soft_skills_hr_case.md](docs/soft_skills_hr_case.md) | ✅ |
+
 ## Zanjir
 
 ```
@@ -66,7 +80,8 @@ Shifo_Apteka/
 └── docs/
     ├── business_analysis.md             # 7-vazifa: 10 savolga javob, e'tirozlar
     ├── project_documentation.md         # texnik hujjat: qarorlar, taxminlar, tekshiruvlar
-    └── soft_skills_hr_case.md           # Soft Skills: ma'lumot axloqi, HR keysi (a–f)
+    ├── soft_skills_hr_case.md           # Soft Skills: ma'lumot axloqi, HR keysi (a–f)
+    └── presentation_script.md           # 10 daqiqalik nutq rejasi va savol-javoblar
 ```
 
 ## Ishga tushirish
