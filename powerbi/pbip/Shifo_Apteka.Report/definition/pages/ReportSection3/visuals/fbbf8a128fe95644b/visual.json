@@ -1,0 +1,133 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "fbbf8a128fe95644b",
+  "position": {
+    "x": 860,
+    "y": 80,
+    "z": 3000,
+    "height": 210,
+    "width": 400
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_dorixona"
+                    }
+                  },
+                  "Property": "dorixona_id"
+                }
+              },
+              "queryRef": "dim_dorixona.dorixona_id",
+              "nativeQueryRef": "dorixona_id"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Olchovlar"
+                    }
+                  },
+                  "Property": "Past 5: daromad"
+                }
+              },
+              "queryRef": "_Olchovlar.Past 5: daromad",
+              "nativeQueryRef": "Past 5: daromad"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Olchovlar"
+                    }
+                  },
+                  "Property": "Past 5: days of cover"
+                }
+              },
+              "queryRef": "_Olchovlar.Past 5: days of cover",
+              "nativeQueryRef": "Past 5: days of cover"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Olchovlar"
+                    }
+                  },
+                  "Property": "Past 5: stock-out"
+                }
+              },
+              "queryRef": "_Olchovlar.Past 5: stock-out",
+              "nativeQueryRef": "Past 5: stock-out"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Olchovlar"
+                  }
+                },
+                "Property": "Past 5: daromad"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Eng past 5 dorixona'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

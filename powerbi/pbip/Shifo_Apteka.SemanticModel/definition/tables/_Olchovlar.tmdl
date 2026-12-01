@@ -16,13 +16,12 @@ table _Olchovlar
 		displayFolder: Majburiy
 		lineageTag: 67c52881-eb3f-57ed-976b-1781b50da662
 
-	measure 'Days of cover' = ```
+	measure 'Days of cover' =
 			VAR Oylar = DISTINCTCOUNT ( sotuvlar[oy] )
 			VAR OrtachaZaxira = DIVIDE ( SUM ( sotuvlar[zaxira_qiymati] ), Oylar )
 			VAR OylikDaromad = DIVIDE ( SUM ( sotuvlar[daromad] ), Oylar )
 			RETURN
 			    DIVIDE ( OrtachaZaxira, OylikDaromad / 30 )
-			```
 		formatString: 0.0
 		displayFolder: Majburiy
 		lineageTag: e8015469-a400-50f4-8e17-fd91eb26d65c
@@ -96,6 +95,41 @@ table _Olchovlar
 		displayFolder: Rejalar
 		lineageTag: 1f1d54fe-3330-520f-aa3a-fbb3c0f90fe0
 
+	measure 'Past reyting' = RANKX ( ALL ( dim_dorixona ), [Daromad (namuna)], , ASC, DENSE )
+		formatString: 0
+		displayFolder: Dorixonalar
+		lineageTag: 41c9db63-395c-5dbc-8a6f-90145a213eff
+
+	measure 'Top 5: daromad' = IF ( [Dorixona reytingi] <= 5, [Daromad (namuna)] )
+		formatString: #,0
+		displayFolder: Dorixonalar
+		lineageTag: 1eb816b8-79df-525d-bd10-58a359008ae8
+
+	measure 'Top 5: days of cover' = IF ( [Dorixona reytingi] <= 5, [Days of cover] )
+		formatString: 0.0
+		displayFolder: Dorixonalar
+		lineageTag: fdceda7b-2881-5baa-abaa-cc8df082cfb4
+
+	measure 'Top 5: stock-out' = IF ( [Dorixona reytingi] <= 5, [Stock-out darajasi (%)] )
+		formatString: 0.0%
+		displayFolder: Dorixonalar
+		lineageTag: 0a5b946a-e644-5cd7-bc99-d382f164b4df
+
+	measure 'Past 5: daromad' = IF ( [Past reyting] <= 5, [Daromad (namuna)] )
+		formatString: #,0
+		displayFolder: Dorixonalar
+		lineageTag: 36e97813-93de-50ba-b08c-b377a66195e2
+
+	measure 'Past 5: days of cover' = IF ( [Past reyting] <= 5, [Days of cover] )
+		formatString: 0.0
+		displayFolder: Dorixonalar
+		lineageTag: 3186cda6-2aec-5138-973b-9496f5fe95b1
+
+	measure 'Past 5: stock-out' = IF ( [Past reyting] <= 5, [Stock-out darajasi (%)] )
+		formatString: 0.0%
+		displayFolder: Dorixonalar
+		lineageTag: 102bd438-4a1a-5bbc-9153-ee04eebcc460
+
 	column Qiymat
 		dataType: string
 		isHidden
@@ -114,3 +148,4 @@ table _Olchovlar
 				    Source
 
 	annotation PBI_ResultType = Table
+

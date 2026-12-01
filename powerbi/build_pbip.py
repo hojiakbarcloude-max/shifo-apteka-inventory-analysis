@@ -8,7 +8,10 @@ Chiqadi: powerbi/pbip/Shifo_Apteka.pbip  (Power BI Desktop'da ochiladi)
 Model powerbi/data_model.md va dax_measures.md dagi bilan bir xil. CSV jadvallarining
 ustunlari va turlari data/results/*.csv dan avtomatik olinadi, shuning uchun Python
 natijalari o'zgarsa, shu skriptni qayta ishga tushirish kifoya.
-Vizuallar avtomatik yaratilmaydi — ular dashboard_guide.md bo'yicha Desktop'da qo'shiladi.
+3 sahifaning vizuallari ham shu yerda yoziladi (PBIR-Legacy report.json). Power BI Desktop
+loyihani saqlaganda uni yangi PBIR papka formatiga (Report/definition/) o'tkazadi — repodagi
+fayllar shu o'tkazilgan holat. Bu skriptni qayta ishga tushirish powerbi/pbip ni to'liq
+qayta yaratadi (Desktop'da qilingan qo'lda o'zgarishlar yo'qoladi).
 
 Ishga tushirish:  python powerbi/build_pbip.py   (loyiha ildizidan)
 """
@@ -171,6 +174,14 @@ RETURN
     ("Reja: bo'shaydigan naqd pul", "CALCULATE ( SUM ( rejalar[bosh_naqd_pul] ), rejalar[sinf] = \"Jami\" )", "#,0", "Rejalar"),
     ("Reja: oylik jami yo'qotish", "CALCULATE ( SUM ( rejalar[oylik_jami_yoqotish] ), rejalar[sinf] = \"Jami\" )", "#,0", "Rejalar"),
     ("Oylik natija rangi", "IF ( [Reja: oylik sof natija] >= 0, \"#0CA30C\", \"#D03B3B\" )", None, "Rejalar"),
+    # 3-sahifa: eng yaxshi / eng past 5 dorixona (bo'sh qatorlar jadvalda ko'rinmaydi)
+    ("Past reyting", "RANKX ( ALL ( dim_dorixona ), [Daromad (namuna)], , ASC, DENSE )", "0", "Dorixonalar"),
+    ("Top 5: daromad", "IF ( [Dorixona reytingi] <= 5, [Daromad (namuna)] )", "#,0", "Dorixonalar"),
+    ("Top 5: days of cover", "IF ( [Dorixona reytingi] <= 5, [Days of cover] )", "0.0", "Dorixonalar"),
+    ("Top 5: stock-out", "IF ( [Dorixona reytingi] <= 5, [Stock-out darajasi (%)] )", "0.0%", "Dorixonalar"),
+    ("Past 5: daromad", "IF ( [Past reyting] <= 5, [Daromad (namuna)] )", "#,0", "Dorixonalar"),
+    ("Past 5: days of cover", "IF ( [Past reyting] <= 5, [Days of cover] )", "0.0", "Dorixonalar"),
+    ("Past 5: stock-out", "IF ( [Past reyting] <= 5, [Stock-out darajasi (%)] )", "0.0%", "Dorixonalar"),
 ]
 
 RELATIONSHIPS = [  # (ko'p tomoni, bir tomoni)
@@ -264,6 +275,226 @@ def model_tmdl(table_names) -> str:
     return "\n".join(lines)
 
 
+# ---------------------------------------------------------------------------
+# Hisobot vizuallari (PBIR-Legacy report.json, 1280 x 720 sahifalar)
+# ---------------------------------------------------------------------------
+M = "_Olchovlar"
+COL = {"daromad": "#2A78D6", "zaxira": "#1BAF7A", "yaroq": "#EB6834", "stockout": "#6250D6"}
+
+
+def lit(v):
+    return {"expr": {"Literal": {"Value": v}}}
+
+
+def s(text):  # matn literal
+    return lit("'" + text.replace("'", "''") + "'")
+
+
+def meas(name):
+    return ("measure", M, name)
+
+
+def col(table, name, agg=None):
+    return ("agg" if agg is not None else "column", table, name, agg)
+
+
+def _select(field, aliases):
+    kind, table = field[0], field[1]
+    alias = aliases.setdefault(table, f"t{len(aliases)}")
+    src = {"SourceRef": {"Source": alias}}
+    if kind == "measure":
+        return {"Measure": {"Expression": src, "Property": field[2]},
+                "Name": f"{table}.{field[2]}", "NativeReferenceName": field[2]}
+    if kind == "column":
+        return {"Column": {"Expression": src, "Property": field[2]},
+                "Name": f"{table}.{field[2]}", "NativeReferenceName": field[2]}
+    return {"Aggregation": {"Expression": {"Column": {"Expression": src, "Property": field[2]}},
+                            "Function": field[3]},
+            "Name": f"Sum({table}.{field[2]})", "NativeReferenceName": field[2]}
+
+
+def visual(vtype, x, y, w, h, roles=None, title=None, objects=None, order_by=None, vc_extra=None):
+    """Bitta vizual konteyner. roles: {"Category": [field], "Y": [field, ...]}."""
+    name = tag("v", vtype, str(x), str(y))[:20].replace("-", "")
+    sv = {"visualType": vtype, "drillFilterOtherVisuals": True}
+    if roles:
+        aliases, selects, proj = {}, [], {}
+        for role, fields in roles.items():
+            proj[role] = []
+            for i, f in enumerate(fields):
+                sel = _select(f, aliases)
+                if sel["Name"] not in [x_["Name"] for x_ in selects]:
+                    selects.append(sel)
+                p = {"queryRef": sel["Name"]}
+                if role in ("Category", "Rows") and i == 0:
+                    p["active"] = True
+                proj[role].append(p)
+        q = {"Version": 2, "From": [{"Name": a, "Entity": t, "Type": 0} for t, a in aliases.items()],
+             "Select": selects}
+        if order_by:
+            sel = _select(order_by, aliases)
+            key = {k: v for k, v in sel.items() if k not in ("Name", "NativeReferenceName")}
+            q["OrderBy"] = [{"Direction": 2, "Expression": key}]
+            q["From"] = [{"Name": a, "Entity": t, "Type": 0} for t, a in aliases.items()]
+        sv["projections"] = proj
+        sv["prototypeQuery"] = q
+    if objects:
+        sv["objects"] = objects
+    vc = {}
+    if title is not None:
+        vc["title"] = [{"properties": {"show": lit("true"), "text": s(title)}}]
+    if vc_extra:
+        vc.update(vc_extra)
+    if vc:
+        sv["vcObjects"] = vc
+    cfg = {"name": name, "layouts": [{"id": 0, "position": {"x": x, "y": y, "z": 0, "width": w, "height": h}}],
+           "singleVisual": sv}
+    return {"x": x, "y": y, "z": 0, "width": w, "height": h, "config": json.dumps(cfg, ensure_ascii=False),
+            "filters": "[]"}
+
+
+def textbox(x, y, w, h, runs):
+    """runs: [(matn, o'lcham_pt, qalin, rang)] — har biri alohida paragraf."""
+    paragraphs = [{"textRuns": [{"value": t, "textStyle": {"fontSize": f"{pt}pt",
+                                                             **({"fontWeight": "bold"} if bold else {}),
+                                                             "color": color}}]}
+                  for t, pt, bold, color in runs]
+    return visual("textbox", x, y, w, h, objects={"general": [{"properties": {"paragraphs": paragraphs}}]})
+
+
+def series_colors(pairs):
+    return [{"properties": {"fill": {"solid": {"color": lit(f"'{c}'")}}},
+             "selector": {"metadata": f"{M}.{n}" if "." not in n else n}} for n, c in pairs]
+
+
+def one_color(c):
+    return [{"properties": {"fill": {"solid": {"color": lit(f"'{c}'")}}}}]
+
+
+LABELS = [{"properties": {"show": lit("true")}}]
+NO_TOTAL = [{"properties": {"totals": lit("false")}}]
+INK, MUTED = "#12343B", "#52514E"
+
+
+def page1():
+    return [
+        textbox(20, 8, 1240, 72, [
+            ("Umumiy manzara: zaxira C sinfda ortiqcha, A sinfda yetishmaydi", 18, True, INK),
+            ("Tarmoq (120 dorixona = 15 dorixonalik namuna × 8), oylik, so'm · 2025", 10, False, MUTED)]),
+        visual("card", 20, 90, 250, 105, {"Values": [meas("Oylik daromad (tarmoq)")]}, "Oylik daromad, mlrd so'm",
+               {"labels": [{"properties": {"labelDisplayUnits": lit("1000000000D"), "labelPrecision": lit("1L")}}]}),
+        visual("card", 280, 90, 250, 105, {"Values": [meas("Zaxira (tarmoq)")]}, "Zaxira, mlrd so'm",
+               {"labels": [{"properties": {"labelDisplayUnits": lit("1000000000D"), "labelPrecision": lit("1L")}}]}),
+        visual("card", 540, 90, 250, 105, {"Values": [meas("Yaroqsizlik yo'qotishi (so'm)")]},
+               "Yaroqsizlik, mln/oy (ko'rinadi)",
+               {"labels": [{"properties": {"labelDisplayUnits": lit("1000000D"), "color": {"solid": {"color": lit(f"'{COL['yaroq']}'")}}}}]}),
+        visual("card", 800, 90, 250, 105, {"Values": [meas("Yo'qotilgan yalpi foyda (so'm)")]},
+               "Stock-out foyda yo'qotishi, mln/oy (ko'rinmaydi)",
+               {"labels": [{"properties": {"labelDisplayUnits": lit("1000000D"), "color": {"solid": {"color": lit(f"'{COL['stockout']}'")}}}}]}),
+        visual("slicer", 1060, 90, 200, 105, {"Values": [col("dim_oy", "oy_nomi")]}, "Oy",
+               {"data": [{"properties": {"mode": s("Dropdown")}}]}),
+        visual("lineChart", 20, 210, 610, 245, {"Category": [col("dim_oy", "oy_nomi")],
+                                                "Y": [meas("Oylik daromad (tarmoq)")]},
+               "Oylik daromad dinamikasi, tarmoq",
+               {"dataPoint": one_color(COL["daromad"]),
+                "valueAxis": [{"properties": {"labelDisplayUnits": lit("1000000000D")}}]}),
+        visual("clusteredColumnChart", 20, 465, 610, 245,
+               {"Category": [col("dim_oy", "oy_nomi")],
+                "Y": [meas("Yaroqsizlik yo'qotishi (so'm)"), meas("Yo'qotilgan yalpi foyda (so'm)")]},
+               "Ikki yo'qotish har oy, mln so'm",
+               {"dataPoint": series_colors([("Yaroqsizlik yo'qotishi (so'm)", COL["yaroq"]),
+                                            ("Yo'qotilgan yalpi foyda (so'm)", COL["stockout"])]),
+                "valueAxis": [{"properties": {"labelDisplayUnits": lit("1000000D")}}],
+                "legend": [{"properties": {"show": lit("true"), "position": s("Top")}}]}),
+        visual("clusteredBarChart", 650, 210, 610, 245,
+               {"Category": [col("rejalar", "reja")], "Y": [meas("Reja: oylik sof natija")]},
+               "Oylik sof natija hozirgi holatga nisbatan, mln so'm",
+               {"labels": [{"properties": {"show": lit("true"), "labelDisplayUnits": lit("1000000D")}}],
+                "dataPoint": [{"properties": {"fill": {"solid": {"color": {"expr": {"Measure": {
+                    "Expression": {"SourceRef": {"Entity": M}}, "Property": "Oylik natija rangi"}}}}}},
+                    "selector": {"data": [{"dataViewWildcard": {"matchingOption": 1}}]}}],
+                "valueAxis": [{"properties": {"labelDisplayUnits": lit("1000000D")}}]}),
+        visual("tableEx", 650, 465, 610, 245,
+               {"Values": [col("rejalar", "reja"), meas("Reja: bo'shaydigan naqd pul"),
+                           meas("Reja: oylik jami yo'qotish"), meas("Reja: oylik sof natija")]},
+               "Ikki reja: naqd pul va oylik natija (so'm)", {"total": NO_TOTAL}),
+    ]
+
+
+def page2():
+    return [
+        textbox(20, 8, 1240, 62, [
+            ("ABC sinflari: zaxira daromadga teskari taqsimlangan", 18, True, INK),
+            ("A daromadning 78% ini beradi va zaxiraning 33% ini oladi; C 5% beradi va 38% oladi", 10, False, MUTED)]),
+        visual("clusteredBarChart", 20, 80, 620, 380,
+               {"Category": [col("dim_sinf", "sinf_nomi")], "Y": [meas("Daromad ulushi"), meas("Zaxira ulushi")]},
+               "Daromad ulushi va zaxira ulushi",
+               {"dataPoint": series_colors([("Daromad ulushi", COL["daromad"]), ("Zaxira ulushi", COL["zaxira"])]),
+                "labels": LABELS, "legend": [{"properties": {"show": lit("true"), "position": s("Top")}}]}),
+        visual("clusteredColumnChart", 660, 80, 600, 185,
+               {"Category": [col("dim_sinf", "sinf")], "Y": [meas("Stock-out darajasi (%)")]},
+               "Qayerda tovar tugaydi: stock-out darajasi",
+               {"dataPoint": one_color(COL["stockout"]), "labels": LABELS}),
+        visual("clusteredColumnChart", 660, 275, 600, 185,
+               {"Category": [col("dim_sinf", "sinf")], "Y": [col("abc_sinf", "yaroqsizlik_darajasi_pct", 0)]},
+               "Qayerda tovar buziladi: oylik yaroqsizlik, %",
+               {"dataPoint": one_color(COL["yaroq"]), "labels": LABELS}),
+        visual("clusteredColumnChart", 20, 475, 400, 235,
+               {"Category": [col("dim_sinf", "sinf")], "Y": [meas("Days of cover")]},
+               "Zaxira necha kunga yetadi (days of cover)",
+               {"dataPoint": one_color(INK), "labels": LABELS}),
+        visual("tableEx", 440, 475, 820, 235,
+               {"Values": [col("abc_sinf", "sinf"), col("abc_sinf", "sku_soni"),
+                           col("abc_sinf", "daromad_ulushi_pct"), col("abc_sinf", "zaxira_ulushi_pct"),
+                           col("abc_sinf", "zaxira_daromad_nisbati"), col("abc_sinf", "stockout_darajasi_pct"),
+                           col("abc_sinf", "yaroqsizlik_darajasi_pct")]},
+               "ABC jadvali (Python natijasi, %)", {"total": NO_TOTAL}),
+    ]
+
+
+def page3():
+    return [
+        textbox(20, 8, 1240, 62, [
+            ("Dorixonalar: muammo dorixonada emas, sinfda", 18, True, INK),
+            ("Namuna qiymatlari (bitta dorixona, yillik daromad). Har dorixonada C zaxirasi ~94 kunga, A ~6 kunga yetadi",
+             10, False, MUTED)]),
+        visual("clusteredBarChart", 20, 80, 400, 630,
+               {"Category": [col("dim_dorixona", "dorixona_id")], "Y": [meas("Daromad (namuna)")]},
+               "Dorixonalar reytingi: yillik daromad, mlrd so'm",
+               {"dataPoint": one_color(COL["daromad"]),
+                "labels": [{"properties": {"show": lit("true"), "labelDisplayUnits": lit("1000000000D"),
+                                           "labelPrecision": lit("1L")}}]},
+               order_by=meas("Daromad (namuna)")),
+        visual("tableEx", 440, 80, 400, 210,
+               {"Values": [col("dim_dorixona", "dorixona_id"), meas("Top 5: daromad"),
+                           meas("Top 5: days of cover"), meas("Top 5: stock-out")]},
+               "Eng yaxshi 5 dorixona", {"total": NO_TOTAL}, order_by=meas("Top 5: daromad")),
+        visual("tableEx", 860, 80, 400, 210,
+               {"Values": [col("dim_dorixona", "dorixona_id"), meas("Past 5: daromad"),
+                           meas("Past 5: days of cover"), meas("Past 5: stock-out")]},
+               "Eng past 5 dorixona", {"total": NO_TOTAL}, order_by=meas("Past 5: daromad")),
+        visual("clusteredBarChart", 440, 305, 400, 405,
+               {"Category": [col("dim_dorixona", "dorixona_id")], "Y": [meas("Days of cover")]},
+               "Days of cover: dorixona bo'yicha, kun",
+               {"dataPoint": one_color(INK), "labels": LABELS}, order_by=meas("Days of cover")),
+        visual("pivotTable", 860, 305, 400, 405,
+               {"Rows": [col("dim_dorixona", "dorixona_id")], "Columns": [col("dim_sinf", "sinf")],
+                "Values": [meas("Days of cover")]},
+               "Days of cover: dorixona × sinf, kun",
+               {"subTotals": [{"properties": {"rowSubtotals": lit("false"), "columnSubtotals": lit("false")}}],
+                # kenglik berilmasa 22.8 / 94.6 qiymatlari "2…" / "9…" bo'lib qirqiladi
+                "columnWidth": [{"properties": {"value": lit("80D")},
+                                 "selector": {"metadata": f"{M}.Days of cover"}}]}),
+    ]
+
+
+def report_sections():
+    pages = [("Umumiy manzara", page1()), ("ABC sinflari", page2()), ("Dorixonalar", page3())]
+    return [{"config": "{}", "displayName": p, "displayOption": 1, "filters": "[]", "height": 720.0,
+             "name": f"ReportSection{i + 1}", "ordinal": i, "visualContainers": v, "width": 1280.0}
+            for i, (p, v) in enumerate(pages)]
+
+
 def write(path: Path, text: str):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text.replace("\r\n", "\n"), encoding="utf-8")
@@ -285,11 +516,8 @@ def build():
         "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/semanticModel/definitionProperties/1.0.0/schema.json",
         "version": "4.0", "settings": {}}, indent=2))
 
-    # Hisobot: PBIR-Legacy (bitta report.json), 3 bo'sh sahifa
-    pages = ["Umumiy manzara", "ABC sinflari", "Dorixonalar"]
-    sections = [{"config": "{}", "displayName": p, "displayOption": 1, "filters": "[]",
-                 "height": 720.0, "name": f"ReportSection{i + 1}", "ordinal": i,
-                 "visualContainers": [], "width": 1280.0} for i, p in enumerate(pages)]
+    # Hisobot: PBIR-Legacy (bitta report.json), 3 sahifa vizuallar bilan
+    sections = report_sections()
     write(RP / "report.json", json.dumps({
         "config": json.dumps({"version": "5.43", "themeCollection": {}, "activeSectionIndex": 0}),
         "layoutOptimization": 0, "resourcePackages": [], "sections": sections}, ensure_ascii=False, indent=2))

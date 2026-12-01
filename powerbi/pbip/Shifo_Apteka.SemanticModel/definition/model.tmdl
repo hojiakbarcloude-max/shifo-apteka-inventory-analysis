@@ -10,6 +10,8 @@ annotation PBI_QueryOrder = ["ProjectPath", "fnCsv", "sotuvlar", "kpi_dorixona",
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
+annotation PBI_ProTooling = ["DevMode"]
+
 ref table sotuvlar
 ref table kpi_dorixona
 ref table kpi_sinf
@@ -22,3 +24,4 @@ ref table dim_sinf
 ref table dim_oy
 ref table dim_dorixona
 ref table _Olchovlar
+

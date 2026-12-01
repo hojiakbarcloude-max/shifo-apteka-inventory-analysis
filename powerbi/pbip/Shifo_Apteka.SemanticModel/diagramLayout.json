@@ -1,0 +1,178 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1521.5227521519214,
+            "y": 308.04936991785189
+          },
+          "nodeIndex": "_Olchovlar",
+          "nodeLineageTag": "c73e71f9-e44b-5ec5-88da-4db7e17c4d80",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 236.3565401489036
+          },
+          "nodeIndex": "abc_sinf",
+          "nodeLineageTag": "73440d90-829b-574d-8e4a-f8349ae55ae8",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 337.02423871761266,
+            "y": 566.09873983570378
+          },
+          "nodeIndex": "abc_sku",
+          "nodeLineageTag": "1135af95-9ea8-5477-bb34-dde4b06df8f4",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1000.4523172465081,
+            "y": 167.3686589344984
+          },
+          "nodeIndex": "dim_dorixona",
+          "nodeLineageTag": "03c35e86-b282-5959-b93f-c58e1c368149",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 624.14579504896119,
+            "y": -48.902554131060811
+          },
+          "nodeIndex": "dim_oy",
+          "nodeLineageTag": "173fcb94-1189-528c-9ec4-3357b054649b",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 427.3745133448989,
+            "y": 361.10842687378539
+          },
+          "nodeIndex": "dim_sinf",
+          "nodeLineageTag": "5f469151-6a5b-5ee4-8523-6cc460fa8ffa",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1287.5227521519214,
+            "y": 109.54755308901662
+          },
+          "nodeIndex": "kpi_dorixona",
+          "nodeLineageTag": "9e92fcf2-da9e-5ba0-9372-bec8a67fad67",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1805.5227521519214,
+            "y": 308.04936991785189
+          },
+          "nodeIndex": "kpi_sinf",
+          "nodeLineageTag": "e99127ac-4fcf-5e65-ae20-0646f52b00ed",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2089.5227521519214,
+            "y": 308.04936991785189
+          },
+          "nodeIndex": "rejalar",
+          "nodeLineageTag": "d7b33053-a677-50ea-8e2e-5470bfa53649",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 713.32361506552843,
+            "y": 346.07127652990567
+          },
+          "nodeIndex": "sotuvlar",
+          "nodeLineageTag": "32c23565-b3ee-59c1-af0c-9f622c240112",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 337.09544481746036,
+            "y": -50
+          },
+          "nodeIndex": "yoqotishlar_oylik",
+          "nodeLineageTag": "3a283bd4-d7d5-544d-b3e0-523f4c357193",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2373.5227521519214,
+            "y": 308.04936991785189
+          },
+          "nodeIndex": "yoqotishlar_xulosa",
+          "nodeLineageTag": "f4ba4105-8491-5258-a477-fd9608a737fb",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

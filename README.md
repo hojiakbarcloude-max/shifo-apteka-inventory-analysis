@@ -84,14 +84,13 @@ cd reports/build; npm install; npm run report; npm run deck   # 5) .docx va .ppt
 
 SQL Server bo'lmasa, 3-qadam `data/processed/` dagi view nusxalaridan ishlaydi.
 
-**Power BI:** model tayyor holda **PBIP** (Power BI Project) formatida berilgan:
-`powerbi/pbip/Shifo_Apteka.pbip`. Unda 12 jadval, 8 bog'lanish va 18 DAX o'lchovi bor
-(`python powerbi/build_pbip.py` qayta yaratadi). Uni Desktop'da oching, `ProjectPath`
-parametrini o'z papkangizga moslang va **Refresh** bosing. Hisobotda 3 ta bo'sh sahifa bor,
-vizuallar [dashboard_guide.md](powerbi/dashboard_guide.md) bo'yicha qo'shiladi. `.pbix`
-kerak bo'lsa: *File → Save as → .pbix*. Model Power BI dvigatelida yangilanib
-tekshirilgan: barcha o'lchovlar Python natijalari bilan bir xil
-([dax_measures.md](powerbi/dax_measures.md), Nazorat bo'limi).
+**Power BI:** tayyor dashboard — [Shifo_Apteka.pbix](powerbi/Shifo_Apteka.pbix) va uning
+PDF eksporti [Shifo_Apteka_dashboard.pdf](powerbi/Shifo_Apteka_dashboard.pdf) (3 sahifa:
+Umumiy manzara, ABC sinflari, Dorixonalar). Xuddi shu hisobot matnli **PBIP** formatida ham
+bor: `powerbi/pbip/Shifo_Apteka.pbip` (12 jadval, 8 bog'lanish, 25 DAX o'lchovi; Git'da
+o'zgarishlarni ko'rish uchun qulay). Boshqa kompyuterda ochilsa, `ProjectPath` parametrini
+o'z papkangizga moslang va **Refresh** bosing. Dashboard raqamlari Python natijalari bilan
+bir xil ([dax_measures.md](powerbi/dax_measures.md), Nazorat bo'limi).
 
 ## Asosiy taxminlar
 

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Shifo_Apteka"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e36e6d19-ed3c-478f-bd01-4d5bfd23739b"
+  }
+}
