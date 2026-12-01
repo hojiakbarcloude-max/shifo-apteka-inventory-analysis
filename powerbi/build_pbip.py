@@ -375,6 +375,11 @@ def series_colors(pairs):
              "selector": {"metadata": f"{M}.{n}" if "." not in n else n}} for n, c in pairs]
 
 
+def widths(cols):
+    """Aniq ustun kengligi (px). Berilmasa, PDF eksportida ustunlar "1…" bo'lib qirqiladi."""
+    return [{"properties": {"value": lit(f"{w}D")}, "selector": {"metadata": q}} for q, w in cols.items()]
+
+
 def one_color(c):
     return [{"properties": {"fill": {"solid": {"color": lit(f"'{c}'")}}}}]
 
@@ -425,7 +430,10 @@ def page1():
         visual("tableEx", 650, 465, 610, 245,
                {"Values": [col("rejalar", "reja"), meas("Naqd pul, mln"),
                            meas("Jami yo'qotish, mln"), meas("Sof natija, mln")]},
-               "Ikki reja: naqd pul va oylik natija, mln so'm", {"total": NO_TOTAL},
+               "Ikki reja: naqd pul va oylik natija, mln so'm",
+               {"total": NO_TOTAL, "columnWidth": widths({"rejalar.reja": 120, f"{M}.Naqd pul, mln": 200,
+                                                          f"{M}.Jami yo'qotish, mln": 150,
+                                                          f"{M}.Sof natija, mln": 120})},
                names={"reja": "Reja", "Naqd pul, mln": "Bo'shaydigan naqd pul (bir marta)",
                       "Jami yo'qotish, mln": "Oylik jami yo'qotish",
                       "Sof natija, mln": "Oylik sof natija"}),
@@ -459,7 +467,11 @@ def page2():
                            col("abc_sinf", "daromad_ulushi_pct"), col("abc_sinf", "zaxira_ulushi_pct"),
                            col("abc_sinf", "zaxira_daromad_nisbati"), col("abc_sinf", "stockout_darajasi_pct"),
                            col("abc_sinf", "yaroqsizlik_darajasi_pct")]},
-               "ABC jadvali (Python natijasi, %)", {"total": NO_TOTAL},
+               "ABC jadvali (Python natijasi, %)",
+               {"total": NO_TOTAL, "columnWidth": widths({
+                   "abc_sinf.sinf": 60, "abc_sinf.sku_soni": 60, "abc_sinf.daromad_ulushi_pct": 120,
+                   "abc_sinf.zaxira_ulushi_pct": 110, "abc_sinf.zaxira_daromad_nisbati": 140,
+                   "abc_sinf.stockout_darajasi_pct": 100, "abc_sinf.yaroqsizlik_darajasi_pct": 110})},
                names={"sinf": "Sinf", "sku_soni": "SKU", "daromad_ulushi_pct": "Daromad ulushi",
                       "zaxira_ulushi_pct": "Zaxira ulushi", "zaxira_daromad_nisbati": "Zaxira ÷ daromad",
                       "stockout_darajasi_pct": "Stock-out", "yaroqsizlik_darajasi_pct": "Yaroqsizlik"}),
@@ -482,13 +494,21 @@ def page3():
         visual("tableEx", 440, 80, 400, 210,
                {"Values": [col("dim_dorixona", "dorixona_id"), meas("Top 5: daromad"),
                            meas("Top 5: days of cover"), meas("Top 5: stock-out")]},
-               "Eng yaxshi 5 dorixona", {"total": NO_TOTAL}, order_by=meas("Top 5: daromad"),
+               "Eng yaxshi 5 dorixona",
+               {"total": NO_TOTAL, "columnWidth": widths({
+                   "dim_dorixona.dorixona_id": 80, f"{M}.Top 5: daromad": 110,
+                   f"{M}.Top 5: days of cover": 60, f"{M}.Top 5: stock-out": 90})},
+               order_by=meas("Top 5: daromad"),
                names={"dorixona_id": "Dorixona", "Top 5: daromad": "Daromad, mln",
                       "Top 5: days of cover": "Kun", "Top 5: stock-out": "Stock-out"}),
         visual("tableEx", 860, 80, 400, 210,
                {"Values": [col("dim_dorixona", "dorixona_id"), meas("Past 5: daromad"),
                            meas("Past 5: days of cover"), meas("Past 5: stock-out")]},
-               "Eng past 5 dorixona", {"total": NO_TOTAL}, order_by=meas("Past 5: daromad"),
+               "Eng past 5 dorixona",
+               {"total": NO_TOTAL, "columnWidth": widths({
+                   "dim_dorixona.dorixona_id": 80, f"{M}.Past 5: daromad": 110,
+                   f"{M}.Past 5: days of cover": 60, f"{M}.Past 5: stock-out": 90})},
+               order_by=meas("Past 5: daromad"),
                names={"dorixona_id": "Dorixona", "Past 5: daromad": "Daromad, mln",
                       "Past 5: days of cover": "Kun", "Past 5: stock-out": "Stock-out"}),
         visual("clusteredBarChart", 440, 305, 400, 405,
@@ -501,8 +521,7 @@ def page3():
                "Days of cover: dorixona × sinf, kun", names={"dorixona_id": "Dorixona"},
                objects={"subTotals": [{"properties": {"rowSubtotals": lit("false"), "columnSubtotals": lit("false")}}],
                 # kenglik berilmasa 22.8 / 94.6 qiymatlari "2…" / "9…" bo'lib qirqiladi
-                "columnWidth": [{"properties": {"value": lit("80D")},
-                                 "selector": {"metadata": f"{M}.Days of cover"}}]}),
+                "columnWidth": widths({f"{M}.Days of cover": 80, "dim_dorixona.dorixona_id": 90})}),
     ]
 
 
