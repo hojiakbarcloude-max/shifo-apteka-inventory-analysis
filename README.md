@@ -39,7 +39,7 @@ kamaytiradi. Batafsil: [docs/business_analysis.md](docs/business_analysis.md).
 | 4 | Power BI fayli va PDF eksporti | [Shifo_Apteka.pbix](powerbi/Shifo_Apteka.pbix), [Shifo_Apteka_dashboard.pdf](powerbi/Shifo_Apteka_dashboard.pdf) | ✅ |
 | 5 | Tahliliy hujjat (4, 5, 7-vazifalar) | [analytical_report.docx](reports/analytical_report.docx), [business_analysis.md](docs/business_analysis.md) | ✅ |
 | 6 | Taqdimot, 5 slayd | [presentation.pptx](reports/presentation.pptx), [presentation.pdf](reports/presentation.pdf) | ✅ |
-| 7 | Jonli taqdimot, 10 daqiqa | [docs/presentation_script.md](docs/presentation_script.md) — nutq rejasi | 🎤 |
+| 7 | Jonli taqdimot | [taqdimot_5_daqiqa.md](docs/taqdimot_5_daqiqa.md) — 5 daqiqalik nutq; [presentation_script.md](docs/presentation_script.md) — savol-javoblar | 🎤 |
 | — | Soft Skills: ma'lumot axloqi keysi | [docs/soft_skills_hr_case.md](docs/soft_skills_hr_case.md) | ✅ |
 
 ## Zanjir
